@@ -24894,7 +24894,51 @@
           }
         }
       ]
+    },
+    {
+      "run_date": "2026-12-07",
+      "jobs": [
+        {
+          "title": "Senior User Experience Researcher",
+          "company": "Oscar Health",
+          "location": "Remote",
+          "region": "united_states",
+          "posted_at": "",
+          "match_score": 100.0,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-11-22",
+          "is_new": true,
+          "url": "https://oscarhealth.com/careers/jobs/8407154-senior-user-experience-researcher",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "qualitative, synthesis, workshop, workshops, mixed methods",
+            "leadership": "Leadership signals: stakeholder, strategy, mentoring, cross-functional, prioritization",
+            "work_arrangement": "Remote",
+            "matched_methods_list": [
+              "qualitative",
+              "synthesis",
+              "workshop",
+              "workshops",
+              "mixed methods",
+              "discovery"
+            ],
+            "matched_leadership_list": [
+              "stakeholder",
+              "strategy",
+              "mentoring",
+              "cross-functional",
+              "prioritization",
+              "partner",
+              "roadmap",
+              "decision"
+            ]
+          },
+          "source": "manual",
+          "issue": 1
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-06T15:41:47.183556"
+  "last_updated": "2026-12-07T16:47:47.734580"
 }

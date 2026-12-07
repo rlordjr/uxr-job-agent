@@ -31,6 +31,10 @@ def save_json(path, payload):
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
 
+def job_key(job):
+    return f"{(job.get('title') or '').strip().lower()}|{(job.get('company') or '').strip().lower()}"
+
+
 def main():
     today_results = load_json(RESULTS_PATH, [])
     history = load_json(HISTORY_PATH, {"runs": []})
@@ -54,8 +58,15 @@ def main():
             "signals": job.get("signals", {}),
         })
 
+    # Keep jobs added by hand today (add_manual_job.py) unless the search also found them.
+    found = {job_key(j) for j in trimmed_jobs}
+    manual_today = [
+        j for r in history.get("runs", []) if r.get("run_date") == run_date
+        for j in r.get("jobs", []) if j.get("source") == "manual" and job_key(j) not in found
+    ]
+
     runs = [r for r in history.get("runs", []) if r.get("run_date") != run_date]
-    runs.append({"run_date": run_date, "jobs": trimmed_jobs})
+    runs.append({"run_date": run_date, "jobs": trimmed_jobs + manual_today})
 
     cutoff = (datetime.now() - timedelta(days=HISTORY_RETENTION_DAYS)).strftime("%Y-%m-%d")
     runs = [r for r in runs if r.get("run_date", "") >= cutoff]

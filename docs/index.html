@@ -109,6 +109,18 @@
     .signals strong { color: var(--text); }
     .meta { font-size: 12px; color: #57606a; margin-bottom: 12px; }
     .empty { padding: 40px; text-align: center; color: #57606a; }
+    .add-job { margin-left: 8px; font-weight: 600; white-space: nowrap; }
+    .manual-badge {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #8250df;
+      border: 1px solid #8250df;
+      vertical-align: middle;
+    }
     .new-badge {
       display: inline-block;
       margin-right: 6px;
@@ -124,7 +136,10 @@
 </head>
 <body>
   <h1>UX Research Job Digest</h1>
-  <div class="subtitle">Rolling view of matches across recent daily runs. Jobs marked NEW first appeared in the latest run.</div>
+  <div class="subtitle">
+    Rolling view of matches across recent daily runs. Jobs marked NEW first appeared in the latest run.
+    <a class="add-job" href="https://github.com/rlordjr/uxr-job-agent/issues/new?template=add-job.yml" target="_blank" rel="noopener">+ Add a job</a>
+  </div>
 
   <div class="controls">
     <label>
@@ -163,6 +178,7 @@
       <label><input type="checkbox" name="tierFilter" value="Strong fit" checked /> Strong</label>
       <label><input type="checkbox" name="tierFilter" value="Good fit" checked /> Good</label>
       <label><input type="checkbox" name="tierFilter" value="Marginal fit" checked /> Marginal</label>
+      <label title="Only jobs you added by hand can score below 55"><input type="checkbox" name="tierFilter" value="Reject" checked /> Below threshold</label>
     </fieldset>
     <label>
       Company search
@@ -184,10 +200,14 @@
       "Strong fit": "tier-strong",
       "Good fit": "tier-good",
       "Marginal fit": "tier-marginal",
+      "Reject": "tier-marginal",
     };
 
+    // Jobs you add by hand are kept even when they score below 55.
+    const TIER_LABEL = { "Reject": "Below threshold" };
+
     // Sort tiers by strength, not alphabetically.
-    const TIER_RANK = { "Strong fit": 3, "Good fit": 2, "Marginal fit": 1 };
+    const TIER_RANK = { "Strong fit": 3, "Good fit": 2, "Marginal fit": 1, "Reject": 0 };
 
     const COLUMNS = [
       ["title", "Title"],
@@ -260,7 +280,7 @@
       }
 
       let jobs = Array.from(byKey.entries()).map(([key, job]) => ({ ...job, last_seen_run: lastSeenByKey.get(key) }));
-      jobs = jobs.filter((j) => (j.match_score || 0) >= minScore);
+      jobs = jobs.filter((j) => j.source === "manual" || (j.match_score || 0) >= minScore);
       jobs = jobs.filter((j) => tiers.has(j.fit_tier));
       if (region) jobs = jobs.filter((j) => j.region === region);
       if (companyQuery) jobs = jobs.filter((j) => (j.company || "").toLowerCase().includes(companyQuery));
@@ -304,14 +324,14 @@
         return `
           <tr>
             <td>
-              ${j.is_new ? '<span class="new-badge">NEW</span>' : ''}<a href="${escapeHtml(j.url || '#')}" target="_blank" rel="noopener">${escapeHtml(j.title || 'Untitled')}</a>
+              ${j.is_new ? '<span class="new-badge">NEW</span>' : ''}${j.source === 'manual' ? '<span class="manual-badge">Added by you</span>' : ''}<a href="${escapeHtml(j.url || '#')}" target="_blank" rel="noopener">${escapeHtml(j.title || 'Untitled')}</a>
               <div class="signals">${signalLines.join("<br/>")}</div>
             </td>
             <td>${escapeHtml(j.company || '')}</td>
             <td>${escapeHtml(j.location || '')}</td>
             <td>${escapeHtml(REGION_LABELS[j.region] || j.region || '')}</td>
             <td>${escapeHtml(j.posted_at || '')}</td>
-            <td><span class="tier ${tierClass}">${escapeHtml(j.fit_tier || '')}</span></td>
+            <td><span class="tier ${tierClass}">${escapeHtml(TIER_LABEL[j.fit_tier] || j.fit_tier || '')}</span></td>
             <td>${(j.match_score || 0).toFixed(1)}</td>
             <td>${escapeHtml(j.first_seen || '')}</td>
             <td>${escapeHtml(j.last_seen_run || '')}</td>

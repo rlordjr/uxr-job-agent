@@ -9,6 +9,15 @@ permissions:
   contents: write
   actions: write
 
+# Shared with the "Add a Job" workflow so the two never write the history files at once.
+concurrency:
+  group: job-data
+  cancel-in-progress: false
+
+# Run dates in the dashboard history use Eastern time.
+env:
+  TZ: America/New_York
+
 jobs:
   # The primary trigger is a launchd job on the Mac that calls workflow_dispatch
   # at 6:13 AM local time. The cron schedule above is only a backup: GitHub often

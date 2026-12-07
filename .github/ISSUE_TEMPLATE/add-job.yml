@@ -1,0 +1,46 @@
+name: Add a job
+description: Score a LinkedIn, Indeed or other job posting and add it to the dashboard.
+title: "Add job: "
+labels: ["add-job"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste the job's details below. The agent scores it, replies on this issue with the
+        fit tier and score, adds it to the dashboard and closes the issue.
+  - type: input
+    id: url
+    attributes:
+      label: Job link
+      placeholder: https://www.linkedin.com/jobs/view/...
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      placeholder: Senior UX Researcher
+    validations:
+      required: true
+  - type: input
+    id: company
+    attributes:
+      label: Company
+      placeholder: Spotify
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: Include "Remote" or "Hybrid" if the posting says so.
+      placeholder: Remote - US
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: The full job description. On LinkedIn, click "See more" before copying.
+    validations:
+      required: true

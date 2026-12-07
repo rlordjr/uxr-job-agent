@@ -1,0 +1,107 @@
+name: Add a Job
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+# Shared with the daily search so the two never write the history files at once.
+concurrency:
+  group: job-data
+  cancel-in-progress: false
+
+env:
+  TZ: America/New_York
+
+jobs:
+  add-job:
+    # Only the repo owner's open "add-job" issues are processed.
+    if: >-
+      contains(github.event.issue.labels.*.name, 'add-job') &&
+      github.event.issue.state == 'open' &&
+      github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Restore candidate profile from secret
+        env:
+          CANDIDATE_PROFILE_JSON: ${{ secrets.CANDIDATE_PROFILE_JSON }}
+        run: |
+          if [ -z "$CANDIDATE_PROFILE_JSON" ]; then
+            echo "::error::CANDIDATE_PROFILE_JSON secret is not set."
+            exit 1
+          fi
+          echo "$CANDIDATE_PROFILE_JSON" > candidate_profile.json
+
+      - name: Score and record the job
+        id: score
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          COMMENT_PATH: ${{ runner.temp }}/comment.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Retry from a fresh copy of main if someone else pushed in the meantime.
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python add_manual_job.py
+            git add docs/data/history.json data/seen_jobs.json
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git commit -q -m "Add job from issue #${ISSUE_NUMBER}"
+            if git push -q; then
+              exit 0
+            fi
+            echo "Push failed (attempt ${attempt}); retrying."
+            sleep 5
+          done
+          echo "::error::Could not push after 3 attempts."
+          exit 1
+
+      - name: Reply on the issue
+        if: steps.score.outcome == 'success' && steps.score.outputs.status != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          STATUS: ${{ steps.score.outputs.status }}
+          COMMENT_PATH: ${{ runner.temp }}/comment.md
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$COMMENT_PATH"
+          if [ "$STATUS" != "invalid" ]; then
+            gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY"
+          fi
+
+      - name: Reply if something went wrong
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --body "Something went wrong while adding this job. Details: $RUN_URL"
+
+      - name: Trigger dashboard deployment
+        if: steps.score.outputs.status == 'added' || steps.score.outputs.status == 'updated'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --ref main

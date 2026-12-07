@@ -178,11 +178,19 @@
       <label><input type="checkbox" name="tierFilter" value="Strong fit" checked /> Strong</label>
       <label><input type="checkbox" name="tierFilter" value="Good fit" checked /> Good</label>
       <label><input type="checkbox" name="tierFilter" value="Marginal fit" checked /> Marginal</label>
-      <label title="Only jobs you added by hand can score below 55"><input type="checkbox" name="tierFilter" value="Reject" checked /> Below threshold</label>
+      <label title="Only jobs you added can score below 55"><input type="checkbox" name="tierFilter" value="Reject" checked /> Below threshold</label>
     </fieldset>
     <label>
       Company search
       <input type="text" id="companySearch" placeholder="e.g. Reddit" />
+    </label>
+    <label title="Jobs you added with the Add a job form">
+      Jobs I added
+      <select id="manualMode">
+        <option value="always" selected>Always include</option>
+        <option value="only">Show only</option>
+        <option value="follow">Follow filters</option>
+      </select>
     </label>
   </div>
 
@@ -241,6 +249,7 @@
       const minScore = parseFloat(document.getElementById("minScore").value) || 0;
       const region = document.getElementById("regionFilter").value;
       const companyQuery = document.getElementById("companySearch").value.trim().toLowerCase();
+      const manualMode = document.getElementById("manualMode").value;
       const tiers = new Set(
         Array.from(document.querySelectorAll('input[name="tierFilter"]:checked')).map((el) => el.value)
       );
@@ -266,30 +275,48 @@
       // Dedupe by title+company, keeping the highest-scoring instance, except that a job you
       // added by hand always wins (it was scored from the full description). Last Seen is
       // tracked separately so it is always the most recent run the job appeared in.
-      const byKey = new Map();
-      const lastSeenByKey = new Map();
-      for (const run of relevantRuns) {
-        for (const job of run.jobs || []) {
-          const key = jobKey(job);
-          if (!lastSeenByKey.has(key) || run.run_date > lastSeenByKey.get(key)) lastSeenByKey.set(key, run.run_date);
-          const existing = byKey.get(key);
-          const isManual = job.source === "manual", existingManual = existing && existing.source === "manual";
-          const better = !existing || (isManual && !existingManual) ||
-            (isManual === existingManual && (job.match_score || 0) > (existing.match_score || 0));
-          if (better) {
-            const firstSeen = firstSeenByKey.get(key);
-            byKey.set(key, { ...job, first_seen: firstSeen, is_new: firstSeen === latestRun });
+      function dedupe(runs) {
+        const byKey = new Map();
+        const lastSeenByKey = new Map();
+        for (const run of runs) {
+          for (const job of run.jobs || []) {
+            const key = jobKey(job);
+            if (!lastSeenByKey.has(key) || run.run_date > lastSeenByKey.get(key)) lastSeenByKey.set(key, run.run_date);
+            const existing = byKey.get(key);
+            const isManual = job.source === "manual", existingManual = existing && existing.source === "manual";
+            const better = !existing || (isManual && !existingManual) ||
+              (isManual === existingManual && (job.match_score || 0) > (existing.match_score || 0));
+            if (better) {
+              const firstSeen = firstSeenByKey.get(key);
+              byKey.set(key, { ...job, first_seen: firstSeen, is_new: firstSeen === latestRun });
+            }
           }
         }
+        return Array.from(byKey.entries()).map(([key, job]) => ({ ...job, last_seen_run: lastSeenByKey.get(key) }));
       }
 
-      let jobs = Array.from(byKey.entries()).map(([key, job]) => ({ ...job, last_seen_run: lastSeenByKey.get(key) }));
-      jobs = jobs.filter((j) => j.source === "manual" || (j.match_score || 0) >= minScore);
+      // "Jobs I added": every job you added, from all of history, ignoring every other filter.
+      const myJobs = dedupe(allRuns).filter((j) => j.source === "manual");
+      if (manualMode === "only") return sortJobs(myJobs);
+
+      let jobs = dedupe(relevantRuns);
+      if (manualMode === "always") {
+        // Your jobs are added back below, so leave them (and the search's copies of them) out here.
+        const myKeys = new Set(myJobs.map(jobKey));
+        jobs = jobs.filter((j) => !myKeys.has(jobKey(j)));
+      }
+      jobs = jobs.filter((j) => (j.match_score || 0) >= minScore);
       jobs = jobs.filter((j) => tiers.has(j.fit_tier));
       if (region) jobs = jobs.filter((j) => j.region === region);
       if (companyQuery) jobs = jobs.filter((j) => (j.company || "").toLowerCase().includes(companyQuery));
+      jobs = sortJobs(jobs).slice(0, topN);
 
-      jobs.sort((a, b) => {
+      if (manualMode === "always") jobs = sortJobs(jobs.concat(myJobs));
+      return jobs;
+    }
+
+    function sortJobs(jobs) {
+      return jobs.sort((a, b) => {
         let av = a[sortKey], bv = b[sortKey];
         if (sortKey === "match_score") { av = av || 0; bv = bv || 0; }
         else if (sortKey === "fit_tier") { av = TIER_RANK[av] || 0; bv = TIER_RANK[bv] || 0; }
@@ -298,8 +325,6 @@
         if (av > bv) return 1 * sortDir;
         return (b.match_score || 0) - (a.match_score || 0);
       });
-
-      return jobs.slice(0, topN);
     }
 
     function render() {
@@ -377,7 +402,7 @@
         .replace(/"/g, "&quot;");
     }
 
-    ["windowDays", "topN", "minScore", "regionFilter", "companySearch"].forEach((id) => {
+    ["windowDays", "topN", "minScore", "regionFilter", "companySearch", "manualMode"].forEach((id) => {
       document.getElementById(id).addEventListener("input", render);
       document.getElementById(id).addEventListener("change", render);
     });

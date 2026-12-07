@@ -109,18 +109,10 @@
     .signals strong { color: var(--text); }
     .meta { font-size: 12px; color: #57606a; margin-bottom: 12px; }
     .empty { padding: 40px; text-align: center; color: #57606a; }
-    .add-job { margin-left: 8px; font-weight: 600; white-space: nowrap; }
-    .manual-badge {
-      display: inline-block;
-      margin-right: 6px;
-      padding: 1px 6px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #8250df;
-      border: 1px solid #8250df;
-      vertical-align: middle;
-    }
+    h2 { font-size: 17px; margin: 24px 0 10px; }
+    h2 .count { font-weight: normal; color: #57606a; font-size: 14px; }
+    .add-job { margin-left: 10px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+    #myTable { margin-bottom: 8px; }
     .new-badge {
       display: inline-block;
       margin-right: 6px;
@@ -136,11 +128,15 @@
 </head>
 <body>
   <h1>UX Research Job Digest</h1>
-  <div class="subtitle">
-    Rolling view of matches across recent daily runs. Jobs marked NEW first appeared in the latest run.
-    <a class="add-job" href="https://github.com/rlordjr/uxr-job-agent/issues/new?template=add-job.yml" target="_blank" rel="noopener">+ Add a job</a>
-  </div>
+  <div class="subtitle">Rolling view of matches across recent daily runs. Jobs marked NEW first appeared in the latest run.</div>
 
+  <h2>
+    Jobs I added <span class="count" id="myCount"></span>
+    <a class="add-job" href="https://github.com/rlordjr/uxr-job-agent/issues/new?template=add-job.yml" target="_blank" rel="noopener">+ Add a job</a>
+  </h2>
+  <div id="myTable"></div>
+
+  <h2>Found by the agent <span class="count" id="agentCount"></span></h2>
   <div class="controls">
     <label>
       Window
@@ -178,24 +174,15 @@
       <label><input type="checkbox" name="tierFilter" value="Strong fit" checked /> Strong</label>
       <label><input type="checkbox" name="tierFilter" value="Good fit" checked /> Good</label>
       <label><input type="checkbox" name="tierFilter" value="Marginal fit" checked /> Marginal</label>
-      <label title="Only jobs you added can score below 55"><input type="checkbox" name="tierFilter" value="Reject" checked /> Below threshold</label>
     </fieldset>
     <label>
       Company search
       <input type="text" id="companySearch" placeholder="e.g. Reddit" />
     </label>
-    <label title="Jobs you added with the Add a job form">
-      Jobs I added
-      <select id="manualMode">
-        <option value="always" selected>Always include</option>
-        <option value="only">Show only</option>
-        <option value="follow">Follow filters</option>
-      </select>
-    </label>
   </div>
 
   <div class="meta" id="metaLine">Loading...</div>
-  <div id="tableContainer"></div>
+  <div id="agentTable"></div>
 
   <script>
     const REGION_LABELS = {
@@ -230,8 +217,11 @@
     ];
 
     let historyData = { runs: [] };
-    let sortKey = "first_seen";
-    let sortDir = -1;
+    // Each table keeps its own sort.
+    const sortState = {
+      mine: { key: "last_seen_run", dir: -1 },
+      agent: { key: "first_seen", dir: -1 },
+    };
 
     async function loadData() {
       try {
@@ -243,25 +233,12 @@
       render();
     }
 
-    function getFilteredJobs() {
-      const windowDays = parseInt(document.getElementById("windowDays").value, 10);
-      const topN = parseInt(document.getElementById("topN").value, 10);
-      const minScore = parseFloat(document.getElementById("minScore").value) || 0;
-      const region = document.getElementById("regionFilter").value;
-      const companyQuery = document.getElementById("companySearch").value.trim().toLowerCase();
-      const manualMode = document.getElementById("manualMode").value;
-      const tiers = new Set(
-        Array.from(document.querySelectorAll('input[name="tierFilter"]:checked')).map((el) => el.value)
-      );
-
-      const cutoff = new Date();
-      cutoff.setDate(cutoff.getDate() - windowDays + 1);
-      const cutoffStr = cutoff.toISOString().slice(0, 10);
-
+    // Dedupe by title+company across the given runs, keeping the highest-scoring instance,
+    // except that a job you added always wins (it was scored from the full description).
+    // First Seen comes from all of history; Last Seen is the latest of the given runs.
+    function dedupe(runs) {
       const allRuns = historyData.runs || [];
-      const relevantRuns = allRuns.filter((r) => r.run_date >= cutoffStr);
       const latestRun = allRuns.reduce((max, r) => (r.run_date > max ? r.run_date : max), "");
-
       // Older history entries predate first_seen; fall back to the earliest run a job appeared in.
       const firstSeenByKey = new Map();
       for (const run of allRuns) {
@@ -272,73 +249,91 @@
         }
       }
 
-      // Dedupe by title+company, keeping the highest-scoring instance, except that a job you
-      // added by hand always wins (it was scored from the full description). Last Seen is
-      // tracked separately so it is always the most recent run the job appeared in.
-      function dedupe(runs) {
-        const byKey = new Map();
-        const lastSeenByKey = new Map();
-        for (const run of runs) {
-          for (const job of run.jobs || []) {
-            const key = jobKey(job);
-            if (!lastSeenByKey.has(key) || run.run_date > lastSeenByKey.get(key)) lastSeenByKey.set(key, run.run_date);
-            const existing = byKey.get(key);
-            const isManual = job.source === "manual", existingManual = existing && existing.source === "manual";
-            const better = !existing || (isManual && !existingManual) ||
-              (isManual === existingManual && (job.match_score || 0) > (existing.match_score || 0));
-            if (better) {
-              const firstSeen = firstSeenByKey.get(key);
-              byKey.set(key, { ...job, first_seen: firstSeen, is_new: firstSeen === latestRun });
-            }
+      const byKey = new Map();
+      const lastSeenByKey = new Map();
+      for (const run of runs) {
+        for (const job of run.jobs || []) {
+          const key = jobKey(job);
+          if (!lastSeenByKey.has(key) || run.run_date > lastSeenByKey.get(key)) lastSeenByKey.set(key, run.run_date);
+          const existing = byKey.get(key);
+          const isManual = job.source === "manual", existingManual = existing && existing.source === "manual";
+          const better = !existing || (isManual && !existingManual) ||
+            (isManual === existingManual && (job.match_score || 0) > (existing.match_score || 0));
+          if (better) {
+            const firstSeen = firstSeenByKey.get(key);
+            byKey.set(key, { ...job, first_seen: firstSeen, is_new: firstSeen === latestRun });
           }
         }
-        return Array.from(byKey.entries()).map(([key, job]) => ({ ...job, last_seen_run: lastSeenByKey.get(key) }));
       }
+      return Array.from(byKey.entries()).map(([key, job]) => ({ ...job, last_seen_run: lastSeenByKey.get(key) }));
+    }
 
-      // "Jobs I added": every job you added, from all of history, ignoring every other filter.
-      const myJobs = dedupe(allRuns).filter((j) => j.source === "manual");
-      if (manualMode === "only") return sortJobs(myJobs);
+    // Every job you added, from all of history. The filters don't apply.
+    function getMyJobs() {
+      return sortJobs(dedupe(historyData.runs || []).filter((j) => j.source === "manual"), sortState.mine);
+    }
 
-      let jobs = dedupe(relevantRuns);
-      if (manualMode === "always") {
-        // Your jobs are added back below, so leave them (and the search's copies of them) out here.
-        const myKeys = new Set(myJobs.map(jobKey));
-        jobs = jobs.filter((j) => !myKeys.has(jobKey(j)));
-      }
+    // Jobs the daily search found, with the filters applied. Jobs you added (or re-scored)
+    // are only in your table.
+    function getAgentJobs(myJobs) {
+      const windowDays = parseInt(document.getElementById("windowDays").value, 10);
+      const topN = parseInt(document.getElementById("topN").value, 10);
+      const minScore = parseFloat(document.getElementById("minScore").value) || 0;
+      const region = document.getElementById("regionFilter").value;
+      const companyQuery = document.getElementById("companySearch").value.trim().toLowerCase();
+      const tiers = new Set(
+        Array.from(document.querySelectorAll('input[name="tierFilter"]:checked')).map((el) => el.value)
+      );
+
+      const cutoff = new Date();
+      cutoff.setDate(cutoff.getDate() - windowDays + 1);
+      const cutoffStr = cutoff.toISOString().slice(0, 10);
+      const relevantRuns = (historyData.runs || []).filter((r) => r.run_date >= cutoffStr);
+
+      const myKeys = new Set(myJobs.map(jobKey));
+      let jobs = dedupe(relevantRuns).filter((j) => j.source !== "manual" && !myKeys.has(jobKey(j)));
       jobs = jobs.filter((j) => (j.match_score || 0) >= minScore);
       jobs = jobs.filter((j) => tiers.has(j.fit_tier));
       if (region) jobs = jobs.filter((j) => j.region === region);
       if (companyQuery) jobs = jobs.filter((j) => (j.company || "").toLowerCase().includes(companyQuery));
-      jobs = sortJobs(jobs).slice(0, topN);
-
-      if (manualMode === "always") jobs = sortJobs(jobs.concat(myJobs));
-      return jobs;
+      return sortJobs(jobs, sortState.agent).slice(0, topN);
     }
 
-    function sortJobs(jobs) {
+    function sortJobs(jobs, { key, dir }) {
       return jobs.sort((a, b) => {
-        let av = a[sortKey], bv = b[sortKey];
-        if (sortKey === "match_score") { av = av || 0; bv = bv || 0; }
-        else if (sortKey === "fit_tier") { av = TIER_RANK[av] || 0; bv = TIER_RANK[bv] || 0; }
+        let av = a[key], bv = b[key];
+        if (key === "match_score") { av = av || 0; bv = bv || 0; }
+        else if (key === "fit_tier") { av = TIER_RANK[av] || 0; bv = TIER_RANK[bv] || 0; }
         else { av = (av || "").toString().toLowerCase(); bv = (bv || "").toString().toLowerCase(); }
-        if (av < bv) return -1 * sortDir;
-        if (av > bv) return 1 * sortDir;
+        if (av < bv) return -1 * dir;
+        if (av > bv) return 1 * dir;
         return (b.match_score || 0) - (a.match_score || 0);
       });
     }
 
     function render() {
-      const jobs = getFilteredJobs();
-      const meta = document.getElementById("metaLine");
-      const lastUpdated = historyData.last_updated ? new Date(historyData.last_updated).toLocaleString() : "Unknown";
-      const newCount = jobs.filter((j) => j.is_new).length;
-      meta.textContent = `Showing ${jobs.length} job(s), ${newCount} new in the latest run. Data last updated: ${lastUpdated}`;
+      const myJobs = getMyJobs();
+      const agentJobs = getAgentJobs(myJobs);
 
-      const container = document.getElementById("tableContainer");
+      const lastUpdated = historyData.last_updated ? new Date(historyData.last_updated).toLocaleString() : "Unknown";
+      const newCount = agentJobs.filter((j) => j.is_new).length;
+      document.getElementById("metaLine").textContent =
+        `Showing ${agentJobs.length} job(s), ${newCount} new in the latest run. Data last updated: ${lastUpdated}`;
+      document.getElementById("myCount").textContent = `(${myJobs.length})`;
+      document.getElementById("agentCount").textContent = `(${agentJobs.length})`;
+
+      renderTable("myTable", "mine", myJobs,
+        'No jobs added yet. Use <strong>+ Add a job</strong> to score a LinkedIn, Indeed or other posting.');
+      renderTable("agentTable", "agent", agentJobs, "No matches for the current filters.");
+    }
+
+    function renderTable(containerId, tableName, jobs, emptyHtml) {
+      const container = document.getElementById(containerId);
       if (jobs.length === 0) {
-        container.innerHTML = '<div class="empty">No matches for the current filters.</div>';
+        container.innerHTML = `<div class="empty">${emptyHtml}</div>`;
         return;
       }
+      const { key: sortKey, dir: sortDir } = sortState[tableName];
 
       const rows = jobs.map((j) => {
         const tierClass = TIER_CLASS[j.fit_tier] || "tier-marginal";
@@ -353,7 +348,7 @@
         return `
           <tr>
             <td>
-              ${j.is_new ? '<span class="new-badge">NEW</span>' : ''}${j.source === 'manual' ? '<span class="manual-badge">Added by you</span>' : ''}<a href="${escapeHtml(j.url || '#')}" target="_blank" rel="noopener">${escapeHtml(j.title || 'Untitled')}</a>
+              ${j.is_new ? '<span class="new-badge">NEW</span>' : ''}<a href="${escapeHtml(j.url || '#')}" target="_blank" rel="noopener">${escapeHtml(j.title || 'Untitled')}</a>
               <div class="signals">${signalLines.join("<br/>")}</div>
             </td>
             <td>${escapeHtml(j.company || '')}</td>
@@ -383,8 +378,9 @@
       container.querySelectorAll("th[data-key]").forEach((th) => {
         th.addEventListener("click", () => {
           const key = th.getAttribute("data-key");
-          if (sortKey === key) sortDir *= -1;
-          else { sortKey = key; sortDir = -1; }
+          const state = sortState[tableName];
+          if (state.key === key) state.dir *= -1;
+          else { state.key = key; state.dir = -1; }
           render();
         });
       });
@@ -402,7 +398,7 @@
         .replace(/"/g, "&quot;");
     }
 
-    ["windowDays", "topN", "minScore", "regionFilter", "companySearch", "manualMode"].forEach((id) => {
+    ["windowDays", "topN", "minScore", "regionFilter", "companySearch"].forEach((id) => {
       document.getElementById(id).addEventListener("input", render);
       document.getElementById(id).addEventListener("change", render);
     });

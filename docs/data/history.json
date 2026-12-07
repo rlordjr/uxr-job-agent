@@ -24871,18 +24871,18 @@
           "issue": 1
         },
         {
-          "title": "lead-ux-researcher-ai-enablement",
+          "title": "Lead UX Researcher - AI Enablement",
           "company": "Target",
           "location": "Unknown",
           "region": "united_states",
           "posted_at": "",
-          "match_score": 87.0,
+          "match_score": 94.5,
           "fit_tier": "Strong fit",
           "first_seen": "2026-12-07",
           "is_new": true,
           "url": "https://corporate.target.com/jobs/w28/17/lead-ux-researcher-ai-enablement",
           "signals": {
-            "role": "UX research responsibilities described in role content",
+            "role": "Direct title match to target UX research role",
             "seniority": "Seniority level: Lead",
             "methods": "interview, qualitative, enablement",
             "leadership": "Leadership signals: strategy, mentoring, influence, partner, roadmap",
@@ -24907,5 +24907,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-07T17:45:20.823263"
+  "last_updated": "2026-12-07T17:57:50.428114"
 }

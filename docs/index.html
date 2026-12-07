@@ -47,6 +47,28 @@
       border-radius: 6px;
       font-size: 14px;
     }
+    .tier-filter {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      border: none;
+    }
+    .tier-filter legend {
+      font-size: 12px;
+      color: #57606a;
+      padding: 0;
+      margin-bottom: 4px;
+    }
+    .tier-filter label {
+      flex-direction: row;
+      align-items: center;
+      font-size: 14px;
+      color: var(--text);
+      padding: 6px 0;
+    }
+    .sort-arrow { font-size: 11px; color: #57606a; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -136,6 +158,12 @@
         <option value="mexico_south_america">Mexico / South America</option>
       </select>
     </label>
+    <fieldset class="tier-filter">
+      <legend>Fit tier</legend>
+      <label><input type="checkbox" name="tierFilter" value="Strong fit" checked /> Strong</label>
+      <label><input type="checkbox" name="tierFilter" value="Good fit" checked /> Good</label>
+      <label><input type="checkbox" name="tierFilter" value="Marginal fit" checked /> Marginal</label>
+    </fieldset>
     <label>
       Company search
       <input type="text" id="companySearch" placeholder="e.g. Reddit" />
@@ -158,6 +186,21 @@
       "Marginal fit": "tier-marginal",
     };
 
+    // Sort tiers by strength, not alphabetically.
+    const TIER_RANK = { "Strong fit": 3, "Good fit": 2, "Marginal fit": 1 };
+
+    const COLUMNS = [
+      ["title", "Title"],
+      ["company", "Company"],
+      ["location", "Location"],
+      ["region", "Region"],
+      ["posted_at", "Date Posted"],
+      ["fit_tier", "Fit Tier"],
+      ["match_score", "Score"],
+      ["first_seen", "First Seen"],
+      ["last_seen_run", "Last Seen"],
+    ];
+
     let historyData = { runs: [] };
     let sortKey = "first_seen";
     let sortDir = -1;
@@ -178,6 +221,9 @@
       const minScore = parseFloat(document.getElementById("minScore").value) || 0;
       const region = document.getElementById("regionFilter").value;
       const companyQuery = document.getElementById("companySearch").value.trim().toLowerCase();
+      const tiers = new Set(
+        Array.from(document.querySelectorAll('input[name="tierFilter"]:checked')).map((el) => el.value)
+      );
 
       const cutoff = new Date();
       cutoff.setDate(cutoff.getDate() - windowDays + 1);
@@ -197,27 +243,32 @@
         }
       }
 
-      // Dedupe by title+company, keeping the highest-scoring / most-recently-seen instance.
+      // Dedupe by title+company, keeping the highest-scoring instance. Last Seen is tracked
+      // separately so it is always the most recent run the job appeared in.
       const byKey = new Map();
+      const lastSeenByKey = new Map();
       for (const run of relevantRuns) {
         for (const job of run.jobs || []) {
           const key = jobKey(job);
+          if (!lastSeenByKey.has(key) || run.run_date > lastSeenByKey.get(key)) lastSeenByKey.set(key, run.run_date);
           const existing = byKey.get(key);
           if (!existing || (job.match_score || 0) > (existing.match_score || 0)) {
             const firstSeen = firstSeenByKey.get(key);
-            byKey.set(key, { ...job, first_seen: firstSeen, is_new: firstSeen === latestRun, last_seen_run: run.run_date });
+            byKey.set(key, { ...job, first_seen: firstSeen, is_new: firstSeen === latestRun });
           }
         }
       }
 
-      let jobs = Array.from(byKey.values());
+      let jobs = Array.from(byKey.entries()).map(([key, job]) => ({ ...job, last_seen_run: lastSeenByKey.get(key) }));
       jobs = jobs.filter((j) => (j.match_score || 0) >= minScore);
+      jobs = jobs.filter((j) => tiers.has(j.fit_tier));
       if (region) jobs = jobs.filter((j) => j.region === region);
       if (companyQuery) jobs = jobs.filter((j) => (j.company || "").toLowerCase().includes(companyQuery));
 
       jobs.sort((a, b) => {
         let av = a[sortKey], bv = b[sortKey];
         if (sortKey === "match_score") { av = av || 0; bv = bv || 0; }
+        else if (sortKey === "fit_tier") { av = TIER_RANK[av] || 0; bv = TIER_RANK[bv] || 0; }
         else { av = (av || "").toString().toLowerCase(); bv = (bv || "").toString().toLowerCase(); }
         if (av < bv) return -1 * sortDir;
         if (av > bv) return 1 * sortDir;
@@ -271,17 +322,10 @@
       container.innerHTML = `
         <table>
           <thead>
-            <tr>
-              <th data-key="title">Title</th>
-              <th data-key="company">Company</th>
-              <th data-key="location">Location</th>
-              <th data-key="region">Region</th>
-              <th data-key="posted_at">Date Posted</th>
-              <th data-key="fit_tier">Fit Tier</th>
-              <th data-key="match_score">Score</th>
-              <th data-key="first_seen">First Seen</th>
-              <th data-key="last_seen_run">Last Seen</th>
-            </tr>
+            <tr>${COLUMNS.map(([key, label]) => {
+              const arrow = key === sortKey ? `<span class="sort-arrow">${sortDir === -1 ? " ▼" : " ▲"}</span>` : "";
+              return `<th data-key="${key}">${label}${arrow}</th>`;
+            }).join("")}</tr>
           </thead>
           <tbody>${rows}</tbody>
         </table>
@@ -313,6 +357,7 @@
       document.getElementById(id).addEventListener("input", render);
       document.getElementById(id).addEventListener("change", render);
     });
+    document.querySelectorAll('input[name="tierFilter"]').forEach((el) => el.addEventListener("change", render));
 
     loadData();
   </script>

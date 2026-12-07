@@ -10,7 +10,37 @@ permissions:
   actions: write
 
 jobs:
+  # The primary trigger is a launchd job on the Mac that calls workflow_dispatch
+  # at 6:13 AM local time. The cron schedule above is only a backup: GitHub often
+  # fires it hours late, so a scheduled run skips itself if a run already
+  # succeeded in the last 20 hours.
+  check-recent-run:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - name: Check for a recent successful run
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          since=$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          count=$(gh api "repos/${{ github.repository }}/actions/workflows/daily-job-search.yml/runs?status=success&created=>=${since}" \
+            --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length')
+          echo "Successful runs since ${since}: ${count}"
+          if [ "$count" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   run-job-search:
+    needs: check-recent-run
+    if: needs.check-recent-run.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

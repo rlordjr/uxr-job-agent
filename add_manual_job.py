@@ -5,8 +5,12 @@ environment variable, scores the job with the same scorer as the daily run, adds
 to today's entry in docs/data/history.json (so First Seen / Last Seen are the
 submission date) and marks it seen in data/seen_jobs.json.
 
+If the daily search already found the job, it is re-scored from the pasted (full)
+description, since the search often only had a short preview. The new entry keeps
+the original First Seen date.
+
 Writes the reply comment to the path in COMMENT_PATH and sets the step output
-`status` to one of: added, updated, duplicate, invalid.
+`status` to one of: added, updated, rescored, invalid.
 """
 
 from datetime import datetime
@@ -24,7 +28,7 @@ from run_daily import (
     save_json,
     save_seen_jobs,
 )
-from scorer import load_profile, score_job
+from scorer import classify_region, load_profile, score_job
 
 # Issue form field labels, as defined in .github/ISSUE_TEMPLATE/add-job.yml.
 FIELDS = {
@@ -119,19 +123,19 @@ def run(job: Dict[str, str], issue_number: int):
 
     history = json.load(open(HISTORY_PATH, encoding="utf-8")) if os.path.exists(HISTORY_PATH) else {"runs": []}
     existing_run, existing = find_existing(history, job)
-    if existing and existing.get("source") != "manual":
-        return "duplicate", (
-            "The daily search already found this job, so I didn't add it again.\n\n"
-            f"{describe(existing)}\n\nLast seen: {existing_run.get('run_date')}"
-        )
+    found_by_search = existing is not None and existing.get("source") != "manual"
+
+    # A location with no recognizable country (e.g. plain "Remote") is taken to be in the US.
+    if classify_region(job["location"]) == "unknown":
+        job["source_country"] = "us"
 
     result = score_job(job, load_profile(PROFILE_PATH))
     today = datetime.now().strftime("%Y-%m-%d")
 
-    # Resubmitting (editing the issue) replaces the earlier manual entry.
-    if existing:
+    if existing and not found_by_search:
+        # Resubmitting (editing the issue) replaces the earlier manual entry.
         existing_run["jobs"] = [j for j in existing_run["jobs"] if j is not existing]
-    first_seen = existing.get("first_seen") if existing else today
+    first_seen = (existing.get("first_seen") or existing_run.get("run_date")) if existing else today
 
     record = {
         "title": job["title"],
@@ -163,9 +167,21 @@ def run(job: Dict[str, str], issue_number: int):
     seen.mark_seen(record, today)
     save_seen_jobs(seen)
 
-    status = "updated" if existing else "added"
-    note = "Updated the job on your dashboard." if existing else "Added to your dashboard, marked **Added by you**."
-    return status, f"{describe(result)}\n\n{note} It should show up within a few minutes."
+    if found_by_search:
+        old_score = existing.get("match_score") or 0
+        return "rescored", (
+            f"{describe(result)}\n\n"
+            f"The daily search already found this job (last seen {existing_run.get('run_date')}, "
+            f"scored {old_score:.1f} from a shorter description). I re-scored it from the description "
+            "you pasted and updated it on your dashboard, marked **Added by you**. "
+            "It should show up within a few minutes."
+        )
+    if existing:
+        return "updated", f"{describe(result)}\n\nUpdated the job on your dashboard. It should show up within a few minutes."
+    return "added", (
+        f"{describe(result)}\n\nAdded to your dashboard, marked **Added by you**. "
+        "It should show up within a few minutes."
+    )
 
 
 if __name__ == "__main__":

@@ -263,8 +263,9 @@
         }
       }
 
-      // Dedupe by title+company, keeping the highest-scoring instance. Last Seen is tracked
-      // separately so it is always the most recent run the job appeared in.
+      // Dedupe by title+company, keeping the highest-scoring instance, except that a job you
+      // added by hand always wins (it was scored from the full description). Last Seen is
+      // tracked separately so it is always the most recent run the job appeared in.
       const byKey = new Map();
       const lastSeenByKey = new Map();
       for (const run of relevantRuns) {
@@ -272,7 +273,10 @@
           const key = jobKey(job);
           if (!lastSeenByKey.has(key) || run.run_date > lastSeenByKey.get(key)) lastSeenByKey.set(key, run.run_date);
           const existing = byKey.get(key);
-          if (!existing || (job.match_score || 0) > (existing.match_score || 0)) {
+          const isManual = job.source === "manual", existingManual = existing && existing.source === "manual";
+          const better = !existing || (isManual && !existingManual) ||
+            (isManual === existingManual && (job.match_score || 0) > (existing.match_score || 0));
+          if (better) {
             const firstSeen = firstSeenByKey.get(key);
             byKey.set(key, { ...job, first_seen: firstSeen, is_new: firstSeen === latestRun });
           }

@@ -58,12 +58,14 @@ def main():
             "signals": job.get("signals", {}),
         })
 
-    # Keep jobs added by hand today (add_manual_job.py) unless the search also found them.
-    found = {job_key(j) for j in trimmed_jobs}
+    # Keep jobs added by hand today (add_manual_job.py). They were scored from the full
+    # description, so they replace the search's copy of the same job.
     manual_today = [
         j for r in history.get("runs", []) if r.get("run_date") == run_date
-        for j in r.get("jobs", []) if j.get("source") == "manual" and job_key(j) not in found
+        for j in r.get("jobs", []) if j.get("source") == "manual"
     ]
+    manual_keys = {job_key(j) for j in manual_today}
+    trimmed_jobs = [j for j in trimmed_jobs if job_key(j) not in manual_keys]
 
     runs = [r for r in history.get("runs", []) if r.get("run_date") != run_date]
     runs.append({"run_date": run_date, "jobs": trimmed_jobs + manual_today})

@@ -157,6 +157,18 @@ def is_us_location(location: str) -> bool:
     return classify_region(location) == "united_states"
 
 
+# Adzuna's API returns only a ~500-character preview of each description, usually ending
+# in an ellipsis. Full descriptions from the other sources run to thousands of characters.
+TRUNCATED_DESCRIPTION_CHARS = 700
+# Score used for methods / leadership when the description is cut off: "unknown", not "absent".
+UNKNOWN_FROM_PREVIEW_SCORE = 60
+
+
+def is_truncated_description(description: str) -> bool:
+    text = (description or "").strip()
+    return len(text) < TRUNCATED_DESCRIPTION_CHARS or text.endswith(("…", "..."))
+
+
 def _find_matched_keywords(text: str, keywords: List[str]) -> List[str]:
     clean = normalize_text(text)
     matched = []
@@ -261,6 +273,7 @@ def score_job(job: Dict[str, Any], profile: Dict[str, Any]) -> Dict[str, Any]:
     posted_at = _coalesce(job.get("posted_at"), "")
     source_country = job.get("source_country")
     text_blob = f"{title} {description} {company} {location}"
+    truncated = is_truncated_description(description)
     clean_title = normalize_text(title)
 
     # 1. Role Alignment (30%)
@@ -316,6 +329,9 @@ def score_job(job: Dict[str, Any], profile: Dict[str, Any]) -> Dict[str, Any]:
     matched_methods = _find_matched_keywords(text_blob, method_keywords)
     methods_score = min(100, int((len(matched_methods) / 4) * 100))
     methods_detail = ', '.join(matched_methods[:5]) if matched_methods else "No specific qualitative methods highlighted"
+    if truncated and methods_score < UNKNOWN_FROM_PREVIEW_SCORE:
+        methods_score = UNKNOWN_FROM_PREVIEW_SCORE
+        methods_detail = f"{methods_detail if matched_methods else 'None in preview'} (description cut off)"
 
     # 4. Strategic Influence & Leadership Fit (15%)
     strategic_keywords = [
@@ -325,6 +341,9 @@ def score_job(job: Dict[str, Any], profile: Dict[str, Any]) -> Dict[str, Any]:
     matched_leadership = _find_matched_keywords(text_blob, strategic_keywords)
     strategic_score = min(100, int((len(matched_leadership) / 4) * 100))
     leadership_detail = f"Leadership signals: {', '.join(matched_leadership[:5])}" if matched_leadership else "Standard individual contributor scope"
+    if truncated and strategic_score < UNKNOWN_FROM_PREVIEW_SCORE:
+        strategic_score = UNKNOWN_FROM_PREVIEW_SCORE
+        leadership_detail = f"{leadership_detail if matched_leadership else 'None in preview'} (description cut off)"
 
     # 5. Industry / Domain Fit (10%)
     industry_terms = [

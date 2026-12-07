@@ -101,7 +101,7 @@ jobs:
             --body "Something went wrong while adding this job. Details: $RUN_URL"
 
       - name: Trigger dashboard deployment
-        if: steps.score.outputs.status == 'added' || steps.score.outputs.status == 'updated'
+        if: contains(fromJSON('["added", "updated", "rescored"]'), steps.score.outputs.status)
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy-pages.yml --ref main

@@ -113,6 +113,48 @@
     h2 .count { font-weight: normal; color: #57606a; font-size: 14px; }
     .add-job { margin-left: 10px; font-size: 14px; font-weight: 600; white-space: nowrap; }
     #myTable { margin-bottom: 8px; }
+    .remove-btn {
+      padding: 3px 10px;
+      font-size: 12px;
+      color: #57606a;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .remove-btn:hover { color: #cf222e; border-color: #cf222e; }
+    dialog {
+      width: min(440px, calc(100vw - 32px));
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(31, 35, 40, 0.2);
+      color: var(--text);
+    }
+    dialog::backdrop { background: rgba(31, 35, 40, 0.4); }
+    dialog h3 { margin: 0 0 4px; font-size: 17px; }
+    dialog .job-name { color: #57606a; font-size: 14px; margin-bottom: 16px; }
+    dialog fieldset { border: none; margin: 0 0 12px; padding: 0; }
+    dialog legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; padding: 0; }
+    dialog .reason { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 6px; }
+    dialog input[type="text"], dialog input[type="password"] {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    #otherNote { margin: 2px 0 0 24px; width: calc(100% - 24px); }
+    #otherNote:disabled { background: var(--bg-alt); }
+    .token-setup { background: var(--bg-alt); border-radius: 6px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
+    .token-setup p { margin: 0 0 8px; }
+    .token-saved { font-size: 12px; color: #57606a; margin-bottom: 12px; }
+    .token-saved button { background: none; border: none; color: #0969da; padding: 0; font-size: 12px; cursor: pointer; }
+    .dialog-error { color: #cf222e; font-size: 13px; margin-bottom: 12px; }
+    .dialog-buttons { display: flex; justify-content: flex-end; gap: 8px; }
+    .dialog-buttons button { padding: 6px 14px; font-size: 14px; border-radius: 6px; cursor: pointer; border: 1px solid var(--border); background: var(--bg-alt); }
+    .dialog-buttons .danger { background: #cf222e; border-color: #cf222e; color: white; font-weight: 600; }
+    .dialog-buttons .danger:disabled { opacity: 0.6; cursor: default; }
     .new-badge {
       display: inline-block;
       margin-right: 6px;
@@ -184,7 +226,40 @@
   <div class="meta" id="metaLine">Loading...</div>
   <div id="agentTable"></div>
 
+  <dialog id="removeDialog">
+    <form id="removeForm" method="dialog">
+      <h3>Remove job</h3>
+      <div class="job-name" id="removeJobName"></div>
+      <fieldset>
+        <legend>Why are you removing it?</legend>
+        <label class="reason"><input type="radio" name="reason" value="Not interested" /> Not interested</label>
+        <label class="reason"><input type="radio" name="reason" value="Job closed" /> Job closed</label>
+        <label class="reason"><input type="radio" name="reason" value="Other" /> Other</label>
+        <input type="text" id="otherNote" maxlength="200" placeholder="Short reason" disabled aria-label="Other reason" />
+      </fieldset>
+      <div class="token-setup" id="tokenSetup" hidden>
+        <p><strong>One-time setup for this browser.</strong> Removing a job opens a GitHub issue for you, which needs a token.
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained token</a>
+          with access to <em>only</em> the uxr-job-agent repository and the <em>Issues: Read and write</em> permission, then paste it here.
+          It's saved in this browser only.</p>
+        <input type="password" id="tokenInput" placeholder="github_pat_..." autocomplete="off" aria-label="GitHub token" />
+      </div>
+      <div class="token-saved" id="tokenSaved" hidden>
+        Using the GitHub token saved in this browser. <button type="button" id="forgetToken">Forget it</button>
+      </div>
+      <div class="dialog-error" id="removeError" hidden></div>
+      <div class="dialog-buttons">
+        <button type="button" id="cancelRemove">Cancel</button>
+        <button type="submit" class="danger" id="confirmRemove">Remove</button>
+      </div>
+    </form>
+  </dialog>
+
   <script>
+    const REPO = "rlordjr/uxr-job-agent";
+    const TOKEN_KEY = "uxrJobAgent.githubToken";
+    const PENDING_KEY = "uxrJobAgent.pendingRemovals";
+
     const REGION_LABELS = {
       united_states: "United States",
       canada_caribbean: "Canada / Caribbean",
@@ -223,6 +298,10 @@
       agent: { key: "first_seen", dir: -1 },
     };
 
+    let removedJobs = [];
+    // Rows shown by the last render, so a Remove button can find its job.
+    const renderedJobs = { mine: [], agent: [] };
+
     async function loadData() {
       try {
         const res = await fetch("data/history.json?_=" + Date.now());
@@ -230,7 +309,34 @@
       } catch (e) {
         historyData = { runs: [] };
       }
+      try {
+        const res = await fetch("data/removed_jobs.json?_=" + Date.now());
+        removedJobs = res.ok ? (await res.json()).jobs || [] : [];
+      } catch (e) {
+        removedJobs = [];
+      }
+      prunePending();
       render();
+    }
+
+    function sameJob(a, b) {
+      const url = (j) => (j.url || "").trim().toLowerCase();
+      return (url(a) && url(a) === url(b)) || jobKey(a) === jobKey(b);
+    }
+
+    // Removals sent from this browser that the published data doesn't show yet.
+    function getPending() {
+      try { return JSON.parse(localStorage.getItem(PENDING_KEY)) || []; } catch (e) { return []; }
+    }
+
+    function prunePending() {
+      const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
+      const pending = getPending().filter((p) => p.at > dayAgo && !removedJobs.some((r) => sameJob(r, p)));
+      localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+    }
+
+    function isRemoved(job) {
+      return removedJobs.some((r) => sameJob(r, job)) || getPending().some((p) => sameJob(p, job));
     }
 
     // Dedupe by title+company across the given runs, keeping the highest-scoring instance,
@@ -270,7 +376,7 @@
 
     // Every job you added, from all of history. The filters don't apply.
     function getMyJobs() {
-      return sortJobs(dedupe(historyData.runs || []).filter((j) => j.source === "manual"), sortState.mine);
+      return sortJobs(dedupe(historyData.runs || []).filter((j) => j.source === "manual" && !isRemoved(j)), sortState.mine);
     }
 
     // Jobs the daily search found, with the filters applied. Jobs you added (or re-scored)
@@ -291,7 +397,7 @@
       const relevantRuns = (historyData.runs || []).filter((r) => r.run_date >= cutoffStr);
 
       const myKeys = new Set(myJobs.map(jobKey));
-      let jobs = dedupe(relevantRuns).filter((j) => j.source !== "manual" && !myKeys.has(jobKey(j)));
+      let jobs = dedupe(relevantRuns).filter((j) => j.source !== "manual" && !myKeys.has(jobKey(j)) && !isRemoved(j));
       jobs = jobs.filter((j) => (j.match_score || 0) >= minScore);
       jobs = jobs.filter((j) => tiers.has(j.fit_tier));
       if (region) jobs = jobs.filter((j) => j.region === region);
@@ -334,8 +440,9 @@
         return;
       }
       const { key: sortKey, dir: sortDir } = sortState[tableName];
+      renderedJobs[tableName] = jobs;
 
-      const rows = jobs.map((j) => {
+      const rows = jobs.map((j, i) => {
         const tierClass = TIER_CLASS[j.fit_tier] || "tier-marginal";
         const signals = j.signals || {};
         const signalLines = [];
@@ -359,6 +466,7 @@
             <td>${(j.match_score || 0).toFixed(1)}</td>
             <td>${escapeHtml(j.first_seen || '')}</td>
             <td>${escapeHtml(j.last_seen_run || '')}</td>
+            <td><button type="button" class="remove-btn" data-table="${tableName}" data-index="${i}">Remove</button></td>
           </tr>
         `;
       }).join("");
@@ -369,7 +477,7 @@
             <tr>${COLUMNS.map(([key, label]) => {
               const arrow = key === sortKey ? `<span class="sort-arrow">${sortDir === -1 ? " ▼" : " ▲"}</span>` : "";
               return `<th data-key="${key}">${label}${arrow}</th>`;
-            }).join("")}</tr>
+            }).join("")}<th aria-label="Actions"></th></tr>
           </thead>
           <tbody>${rows}</tbody>
         </table>
@@ -384,7 +492,102 @@
           render();
         });
       });
+      container.querySelectorAll(".remove-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openRemoveDialog(renderedJobs[btn.dataset.table][Number(btn.dataset.index)]));
+      });
     }
+
+    // ---- Remove dialog ----
+    const dialog = document.getElementById("removeDialog");
+    const otherNote = document.getElementById("otherNote");
+    let jobToRemove = null;
+
+    function openRemoveDialog(job) {
+      jobToRemove = job;
+      document.getElementById("removeForm").reset();
+      otherNote.disabled = true;
+      document.getElementById("removeJobName").textContent = `${job.title || "Untitled"} at ${job.company || "Unknown"}`;
+      showTokenState();
+      showError("");
+      document.getElementById("confirmRemove").disabled = false;
+      dialog.showModal();
+    }
+
+    function showTokenState() {
+      const hasToken = !!localStorage.getItem(TOKEN_KEY);
+      document.getElementById("tokenSetup").hidden = hasToken;
+      document.getElementById("tokenSaved").hidden = !hasToken;
+    }
+
+    function showError(message) {
+      const el = document.getElementById("removeError");
+      el.textContent = message;
+      el.hidden = !message;
+    }
+
+    document.querySelectorAll('input[name="reason"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        otherNote.disabled = radio.value !== "Other" || !radio.checked;
+        if (!otherNote.disabled) otherNote.focus();
+      });
+    });
+    document.getElementById("cancelRemove").addEventListener("click", () => dialog.close());
+    document.getElementById("forgetToken").addEventListener("click", () => {
+      localStorage.removeItem(TOKEN_KEY);
+      showTokenState();
+    });
+
+    document.getElementById("removeForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const reason = (document.querySelector('input[name="reason"]:checked') || {}).value;
+      const note = otherNote.value.trim();
+      if (!reason) return showError("Choose a reason.");
+      if (reason === "Other" && !note) return showError("Enter a short reason.");
+
+      let token = localStorage.getItem(TOKEN_KEY);
+      if (!token) {
+        token = document.getElementById("tokenInput").value.trim();
+        if (!token) return showError("Paste a GitHub token to continue (one-time setup).");
+      }
+
+      const button = document.getElementById("confirmRemove");
+      button.disabled = true;
+      showError("");
+      const job = jobToRemove;
+      const field = (value) => String(value || "").replace(/\s+/g, " ").replace(/^#+/, "").trim() || "_No response_";
+      const body = [
+        ["Title", job.title], ["Company", job.company], ["Job link", job.url],
+        ["Reason", reason], ["Note", reason === "Other" ? note : ""],
+      ].map(([label, value]) => `### ${label}\n\n${field(value)}`).join("\n\n");
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+          },
+          body: JSON.stringify({ title: `Remove job: ${job.title} at ${job.company}`, body, labels: ["remove-job"] }),
+        });
+        if (res.status === 401 || res.status === 403 || res.status === 404) {
+          localStorage.removeItem(TOKEN_KEY);
+          showTokenState();
+          throw new Error("GitHub didn't accept the token. Check that it has access to the uxr-job-agent repository with Issues: Read and write, then paste it again.");
+        }
+        if (!res.ok) throw new Error(`GitHub returned an error (${res.status}). Try again in a minute.`);
+      } catch (e) {
+        button.disabled = false;
+        return showError(e.message.startsWith("GitHub") ? e.message : "Couldn't reach GitHub. Check your connection and try again.");
+      }
+
+      localStorage.setItem(TOKEN_KEY, token);
+      const pending = getPending();
+      pending.push({ title: job.title, company: job.company, url: job.url, at: Date.now() });
+      localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+      dialog.close();
+      render();
+    });
 
     function jobKey(job) {
       return (job.title || "").toLowerCase() + "|" + (job.company || "").toLowerCase();

@@ -28,6 +28,7 @@ from run_daily import (
     save_json,
     save_seen_jobs,
 )
+from removed_jobs import load_removed, same_job, save_removed
 from scorer import classify_region, load_profile, score_job
 
 # Issue form field labels, as defined in .github/ISSUE_TEMPLATE/add-job.yml.
@@ -167,19 +168,24 @@ def run(job: Dict[str, str], issue_number: int):
     seen.mark_seen(record, today)
     save_seen_jobs(seen)
 
+    # Adding a job you removed earlier brings it back.
+    removed = load_removed()
+    if any(same_job(record, entry) for entry in removed):
+        save_removed([entry for entry in removed if not same_job(record, entry)])
+
     if found_by_search:
         old_score = existing.get("match_score") or 0
         return "rescored", (
             f"{describe(result)}\n\n"
             f"The daily search already found this job (last seen {existing_run.get('run_date')}, "
             f"scored {old_score:.1f} from a shorter description). I re-scored it from the description "
-            "you pasted and updated it on your dashboard, marked **Added by you**. "
+            "you pasted and moved it to **Jobs I added** on your dashboard. "
             "It should show up within a few minutes."
         )
     if existing:
         return "updated", f"{describe(result)}\n\nUpdated the job on your dashboard. It should show up within a few minutes."
     return "added", (
-        f"{describe(result)}\n\nAdded to your dashboard, marked **Added by you**. "
+        f"{describe(result)}\n\nAdded to **Jobs I added** on your dashboard. "
         "It should show up within a few minutes."
     )
 

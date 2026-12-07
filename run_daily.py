@@ -7,6 +7,7 @@ from email.message import EmailMessage
 from typing import Any, Dict, Iterable, List
 
 from job_sources import fetch_jobs_from_config
+from removed_jobs import is_removed, load_removed
 from scorer import ALLOWED_REGIONS, load_profile, score_job
 
 OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "output")
@@ -437,11 +438,15 @@ def main() -> None:
         (still_open if entry else new_jobs).append(job)
 
     # Every new job is shown; already-sent jobs only fill in behind them.
-    still_open = still_open[:MAX_STILL_OPEN_SHOWN]
+    # The CSV attachment keeps jobs removed on the dashboard; the email and dashboard don't.
+    csv_results = new_jobs + still_open[:MAX_STILL_OPEN_SHOWN]
+    removed = load_removed()
+    new_jobs = [job for job in new_jobs if not is_removed(job, removed)]
+    still_open = [job for job in still_open if not is_removed(job, removed)][:MAX_STILL_OPEN_SHOWN]
     top_results = new_jobs + still_open
 
     save_json(RESULTS_PATH, top_results)
-    save_top_matches_csv(top_results, TOP_MATCHES_PATH)
+    save_top_matches_csv(csv_results, TOP_MATCHES_PATH)
     save_json(NEW_JOBS_PATH, new_jobs)
 
     for job in qualifying:

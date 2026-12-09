@@ -621,7 +621,7 @@
       localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
       if (replacing) {
         // The new job is scored from its full description, so finish adding it in GitHub's Add a job form.
-        const params = new URLSearchParams({ template: "add-job.yml", url: newUrl, company: job.company || "" });
+        const params = new URLSearchParams({ template: "add-job.yml", url: newUrl });
         const addUrl = `https://github.com/${REPO}/issues/new?${params}`;
         if (addTab) addTab.location.href = addUrl;
         else window.open(addUrl, "_blank");

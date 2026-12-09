@@ -23040,41 +23040,6 @@
       "run_date": "2026-12-08",
       "jobs": [
         {
-          "title": "Senior Design Researcher",
-          "company": "Aquent",
-          "location": "Bentonville, AR",
-          "region": "united_states",
-          "posted_at": "2026-12-05T00:00:00.000Z",
-          "match_score": 97.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-08",
-          "is_new": true,
-          "url": "https://us.trabajo.org/job-2283-de289e614f63e3a555e11dc6a7df8f95",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "interview, interviews, qualitative, usability, discovery",
-            "leadership": "Leadership signals: stakeholder, leadership, mentoring, influence, cross-functional",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "interview",
-              "interviews",
-              "qualitative",
-              "usability",
-              "discovery",
-              "user journey"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "leadership",
-              "mentoring",
-              "influence",
-              "cross-functional",
-              "roadmap"
-            ]
-          }
-        },
-        {
           "title": "Senior UX Researcher | AI‑Driven, B2B SaaS, Hybrid",
           "company": "USA018 Thomson Reuters Holdings Inc.",
           "location": "Eagan, MN",

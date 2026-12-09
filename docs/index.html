@@ -108,6 +108,8 @@
     .signals { font-size: 12px; color: #57606a; margin-top: 4px; }
     .signals strong { color: var(--text); }
     .meta { font-size: 12px; color: #57606a; margin-bottom: 12px; }
+    .notice { font-size: 13px; background: #ddf4ff; border: 1px solid #54aeff66; border-radius: 6px; padding: 8px 12px; margin-bottom: 12px; }
+    .notice button { float: right; background: none; border: none; font-size: 16px; line-height: 1; cursor: pointer; color: #57606a; }
     .empty { padding: 40px; text-align: center; color: #57606a; }
     h2 { font-size: 17px; margin: 24px 0 10px; }
     h2 .count { font-weight: normal; color: #57606a; font-size: 14px; }
@@ -228,6 +230,7 @@
   </div>
 
   <div class="meta" id="metaLine">Loading...</div>
+  <div class="notice" id="notice" hidden></div>
   <div id="agentTable"></div>
 
   <dialog id="removeDialog">
@@ -236,7 +239,7 @@
       <div class="job-name" id="removeJobName"></div>
       <label class="field-label" for="replaceUrl">Replace with a different posting</label>
       <input type="text" id="replaceUrl" inputmode="url" autocomplete="off" placeholder="https://..." />
-      <div class="hint">Paste a job link to replace this job, or leave it empty to remove the job.</div>
+      <div class="hint">Paste a job link to replace this job (for example the company's own posting), or leave it empty to remove the job.</div>
       <fieldset id="reasonFields">
         <legend>Why are you removing it?</legend>
         <label class="reason"><input type="radio" name="reason" value="Not interested" /> Not interested</label>
@@ -339,12 +342,17 @@
 
     function prunePending() {
       const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
-      const pending = getPending().filter((p) => p.at > dayAgo && !removedJobs.some((r) => sameJob(r, p)));
+      const published = (p) => p.replace
+        ? (historyData.runs || []).some((r) => (r.jobs || []).some((j) => j.source === "manual" && j.issue === p.issue))
+        : removedJobs.some((r) => sameJob(r, p));
+      const pending = getPending().filter((p) => p.at > dayAgo && !published(p));
       localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
     }
 
     function isRemoved(job) {
-      return removedJobs.some((r) => sameJob(r, job)) || getPending().some((p) => sameJob(p, job));
+      const sameUrl = (a, b) => !!a.url && a.url.trim().toLowerCase() === (b.url || "").trim().toLowerCase();
+      return removedJobs.some((r) => sameJob(r, job)) ||
+        getPending().some((p) => (p.replace ? sameUrl(p, job) : sameJob(p, job)));
     }
 
     // Dedupe by title+company across the given runs, keeping the highest-scoring instance,
@@ -570,10 +578,10 @@
       const newUrl = validJobUrl(replaceUrl.value);
       const replacing = event.submitter ? event.submitter.id === "confirmReplace" : !!newUrl;
       if (replacing && !newUrl) return showError("Paste a complete job link, starting with https://");
-      const reason = replacing ? "Replaced" : (document.querySelector('input[name="reason"]:checked') || {}).value;
-      const note = replacing ? newUrl : otherNote.value.trim();
-      if (!reason) return showError("Choose a reason.");
-      if (reason === "Other" && !note) return showError("Enter a short reason.");
+      const reason = (document.querySelector('input[name="reason"]:checked') || {}).value;
+      const note = otherNote.value.trim();
+      if (!replacing && !reason) return showError("Choose a reason.");
+      if (!replacing && reason === "Other" && !note) return showError("Enter a short reason.");
 
       let token = localStorage.getItem(TOKEN_KEY);
       if (!token) {
@@ -585,13 +593,25 @@
       button.disabled = true;
       showError("");
       const job = jobToRemove;
-      // Open the tab for the new job now, while the click still counts, so it isn't blocked as a pop-up.
-      const addTab = replacing ? window.open("about:blank", "_blank") : null;
       const field = (value) => String(value || "").replace(/\s+/g, " ").replace(/^#+/, "").trim() || "_No response_";
-      const body = [
-        ["Title", job.title], ["Company", job.company], ["Job link", job.url],
-        ["Reason", reason], ["Note", reason === "Other" || reason === "Replaced" ? note : ""],
-      ].map(([label, value]) => `### ${label}\n\n${field(value)}`).join("\n\n");
+      const sections = (pairs) => pairs.map(([label, value]) => `### ${label}\n\n${field(value)}`).join("\n\n");
+      // Replace: the add-job workflow reads the new posting from its link, adds it, then removes this job.
+      const issue = replacing ? {
+        title: `Replace job: ${job.title} at ${job.company}`,
+        labels: ["add-job"],
+        body: sections([
+          ["Job link", newUrl], ["Title", ""], ["Company", ""], ["Location", ""], ["Description", ""],
+          ["Replaces job", job.title], ["Replaces company", job.company], ["Replaces link", job.url],
+        ]),
+      } : {
+        title: `Remove job: ${job.title} at ${job.company}`,
+        labels: ["remove-job"],
+        body: sections([
+          ["Title", job.title], ["Company", job.company], ["Job link", job.url],
+          ["Reason", reason], ["Note", reason === "Other" ? note : ""],
+        ]),
+      };
+      let created;
 
       try {
         const res = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
@@ -601,7 +621,7 @@
             Accept: "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
           },
-          body: JSON.stringify({ title: `Remove job: ${job.title} at ${job.company}`, body, labels: ["remove-job"] }),
+          body: JSON.stringify(issue),
         });
         if (res.status === 401 || res.status === 403 || res.status === 404) {
           localStorage.removeItem(TOKEN_KEY);
@@ -609,26 +629,36 @@
           throw new Error("GitHub didn't accept the token. Check that it has access to the uxr-job-agent repository with Issues: Read and write, then paste it again.");
         }
         if (!res.ok) throw new Error(`GitHub returned an error (${res.status}). Try again in a minute.`);
+        created = await res.json();
       } catch (e) {
         button.disabled = false;
-        if (addTab) addTab.close();
         return showError(e.message.startsWith("GitHub") ? e.message : "Couldn't reach GitHub. Check your connection and try again.");
       }
 
       localStorage.setItem(TOKEN_KEY, token);
       const pending = getPending();
-      pending.push({ title: job.title, company: job.company, url: job.url, at: Date.now() });
+      if (!replacing) {
+        pending.push({ title: job.title, company: job.company, url: job.url, at: Date.now() });
+      } else if (job.url) {
+        // Hide the old posting by its link only: the new one may share its title and company.
+        pending.push({ url: job.url, at: Date.now(), replace: true, issue: created.number });
+      }
       localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
       if (replacing) {
-        // The new job is scored from its full description, so finish adding it in GitHub's Add a job form.
-        const params = new URLSearchParams({ template: "add-job.yml", url: newUrl });
-        const addUrl = `https://github.com/${REPO}/issues/new?${params}`;
-        if (addTab) addTab.location.href = addUrl;
-        else window.open(addUrl, "_blank");
+        showNotice(`Replacing <strong>${escapeHtml(job.title || "the job")}</strong>. The new posting shows up under Jobs I added in a few minutes.
+          If its page can't be read, <a href="${escapeHtml(created.html_url)}" target="_blank" rel="noopener">issue #${created.number}</a>
+          will ask you to paste the description.`);
       }
       dialog.close();
       render();
     });
+
+    function showNotice(htmlText) {
+      const el = document.getElementById("notice");
+      el.innerHTML = `<button type="button" aria-label="Dismiss">×</button>${htmlText}`;
+      el.querySelector("button").addEventListener("click", () => { el.hidden = true; });
+      el.hidden = false;
+    }
 
     function jobKey(job) {
       return (job.title || "").toLowerCase() + "|" + (job.company || "").toLowerCase();

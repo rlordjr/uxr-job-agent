@@ -1,18 +1,24 @@
 name: Add a job
-description: Score a LinkedIn, Indeed or other job posting and add it to the dashboard.
+description: Score a job posting from its link and add it to the dashboard.
 title: "Add job: "
 labels: ["add-job"]
 body:
   - type: markdown
     attributes:
       value: |
-        Paste the job's details below. The agent scores it, replies on this issue with the
-        fit tier and score, adds it to the dashboard and closes the issue.
+        Paste the job's link. For most company career sites (Greenhouse, Lever, Ashby,
+        SmartRecruiters, Workday and others) that's all you need: the agent reads the posting,
+        scores it, replies on this issue with the fit tier and score, adds it to the dashboard
+        and closes the issue.
+
+        LinkedIn, Indeed and other job boards block automated visits. For those, also fill in
+        the title, company and description. Anything you fill in is used instead of what's
+        read from the page.
   - type: input
     id: url
     attributes:
       label: Job link
-      placeholder: https://www.linkedin.com/jobs/view/...
+      placeholder: https://jobs.lever.co/...
     validations:
       required: true
   - type: input
@@ -21,14 +27,14 @@ body:
       label: Title
       placeholder: Senior UX Researcher
     validations:
-      required: true
+      required: false
   - type: input
     id: company
     attributes:
       label: Company
       placeholder: Spotify
     validations:
-      required: true
+      required: false
   - type: input
     id: location
     attributes:
@@ -41,6 +47,6 @@ body:
     id: description
     attributes:
       label: Description
-      description: The full job description. On LinkedIn, click "See more" before copying.
+      description: Needed only if the link can't be read. On LinkedIn, click "See more" before copying.
     validations:
-      required: true
+      required: false

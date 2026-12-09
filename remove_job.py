@@ -1,9 +1,11 @@
-"""Removes a job from the dashboard, as requested with the dashboard's Remove button.
+"""Removes a job from the dashboard, as requested with the dashboard's Change button.
 
 Run by .github/workflows/remove-job.yml. The dashboard opens an issue whose body uses
 "### <field>" headings (Title, Company, Job link, Reason, Note). This adds the job to
 docs/data/removed_jobs.json and deletes it from docs/data/history.json. The daily run
 then leaves it out of the email and the dashboard (it stays in the CSV attachment).
+A "Replaced" removal carries the new posting's link as its note; the dashboard sends
+that posting through the Add a job form separately.
 
 Writes the reply comment to COMMENT_PATH and sets the step output `status` to
 removed or invalid.
@@ -19,7 +21,7 @@ from removed_jobs import load_removed, same_job, save_removed
 from run_daily import HISTORY_PATH, save_json
 
 FIELDS = {"Title": "title", "Company": "company", "Job link": "url", "Reason": "reason", "Note": "note"}
-REASONS = {"Not interested", "Job closed", "Other"}
+REASONS = {"Not interested", "Job closed", "Other", "Replaced"}
 
 
 def parse_issue_body(body: str) -> Dict[str, str]:
@@ -60,6 +62,12 @@ def run(job: Dict[str, str], issue_number: int):
     save_removed(removed)
 
     reason = job["reason"] + (f": {job['note']}" if job.get("note") else "")
+    if job["reason"] == "Replaced":
+        return "removed", (
+            f"Removed **{job['title']}** at **{job['company']}**, replaced by {job.get('note') or 'a new posting'}.\n\n"
+            f"Deleted {dropped} dashboard entr{'y' if dropped == 1 else 'ies'}. The new posting is added "
+            "once its **Add a job** issue is submitted."
+        )
     return "removed", (
         f"Removed **{job['title']}** at **{job['company']}** ({reason}).\n\n"
         f"Deleted {dropped} dashboard entr{'y' if dropped == 1 else 'ies'}. It won't appear on the "

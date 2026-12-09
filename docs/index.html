@@ -155,6 +155,10 @@
     .dialog-buttons button { padding: 6px 14px; font-size: 14px; border-radius: 6px; cursor: pointer; border: 1px solid var(--border); background: var(--bg-alt); }
     .dialog-buttons .danger { background: #cf222e; border-color: #cf222e; color: white; font-weight: 600; }
     .dialog-buttons .danger:disabled { opacity: 0.6; cursor: default; }
+    .dialog-buttons .primary { background: #1f883d; border-color: #1f883d; color: white; font-weight: 600; }
+    .dialog-buttons button:disabled { opacity: 0.5; cursor: default; }
+    dialog .field-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    dialog .hint { font-size: 12px; color: #57606a; margin: 4px 0 12px; }
     .new-badge {
       display: inline-block;
       margin-right: 6px;
@@ -228,9 +232,12 @@
 
   <dialog id="removeDialog">
     <form id="removeForm" method="dialog">
-      <h3>Remove job</h3>
+      <h3>Change job</h3>
       <div class="job-name" id="removeJobName"></div>
-      <fieldset>
+      <label class="field-label" for="replaceUrl">Replace with a different posting</label>
+      <input type="text" id="replaceUrl" inputmode="url" autocomplete="off" placeholder="https://..." />
+      <div class="hint">Paste a job link to replace this job, or leave it empty to remove the job.</div>
+      <fieldset id="reasonFields">
         <legend>Why are you removing it?</legend>
         <label class="reason"><input type="radio" name="reason" value="Not interested" /> Not interested</label>
         <label class="reason"><input type="radio" name="reason" value="Job closed" /> Job closed</label>
@@ -250,6 +257,7 @@
       <div class="dialog-error" id="removeError" hidden></div>
       <div class="dialog-buttons">
         <button type="button" id="cancelRemove">Cancel</button>
+        <button type="submit" class="primary" id="confirmReplace" disabled>Replace</button>
         <button type="submit" class="danger" id="confirmRemove">Remove</button>
       </div>
     </form>
@@ -299,7 +307,7 @@
     };
 
     let removedJobs = [];
-    // Rows shown by the last render, so a Remove button can find its job.
+    // Rows shown by the last render, so a Change button can find its job.
     const renderedJobs = { mine: [], agent: [] };
 
     async function loadData() {
@@ -466,7 +474,7 @@
             <td>${(j.match_score || 0).toFixed(1)}</td>
             <td>${escapeHtml(j.first_seen || '')}</td>
             <td>${escapeHtml(j.last_seen_run || '')}</td>
-            <td><button type="button" class="remove-btn" data-table="${tableName}" data-index="${i}">Remove</button></td>
+            <td><button type="button" class="remove-btn" data-table="${tableName}" data-index="${i}">Change</button></td>
           </tr>
         `;
       }).join("");
@@ -497,10 +505,30 @@
       });
     }
 
-    // ---- Remove dialog ----
+    // ---- Change dialog (replace or remove a job) ----
     const dialog = document.getElementById("removeDialog");
     const otherNote = document.getElementById("otherNote");
+    const replaceUrl = document.getElementById("replaceUrl");
     let jobToRemove = null;
+
+    // A complete http(s) link, e.g. https://www.linkedin.com/jobs/view/123.
+    function validJobUrl(value) {
+      try {
+        const url = new URL(value.trim());
+        return (url.protocol === "http:" || url.protocol === "https:") && url.hostname.includes(".") ? url.href : "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    // A valid link switches the dialog to Replace: Remove and the reasons go away.
+    function updateMode() {
+      const replacing = !!validJobUrl(replaceUrl.value);
+      document.getElementById("confirmReplace").disabled = !replacing;
+      document.getElementById("confirmRemove").disabled = replacing;
+      document.getElementById("reasonFields").hidden = replacing;
+    }
+    replaceUrl.addEventListener("input", updateMode);
 
     function openRemoveDialog(job) {
       jobToRemove = job;
@@ -509,7 +537,7 @@
       document.getElementById("removeJobName").textContent = `${job.title || "Untitled"} at ${job.company || "Unknown"}`;
       showTokenState();
       showError("");
-      document.getElementById("confirmRemove").disabled = false;
+      updateMode();
       dialog.showModal();
     }
 
@@ -539,8 +567,11 @@
 
     document.getElementById("removeForm").addEventListener("submit", async (event) => {
       event.preventDefault();
-      const reason = (document.querySelector('input[name="reason"]:checked') || {}).value;
-      const note = otherNote.value.trim();
+      const newUrl = validJobUrl(replaceUrl.value);
+      const replacing = event.submitter ? event.submitter.id === "confirmReplace" : !!newUrl;
+      if (replacing && !newUrl) return showError("Paste a complete job link, starting with https://");
+      const reason = replacing ? "Replaced" : (document.querySelector('input[name="reason"]:checked') || {}).value;
+      const note = replacing ? newUrl : otherNote.value.trim();
       if (!reason) return showError("Choose a reason.");
       if (reason === "Other" && !note) return showError("Enter a short reason.");
 
@@ -550,14 +581,16 @@
         if (!token) return showError("Paste a GitHub token to continue (one-time setup).");
       }
 
-      const button = document.getElementById("confirmRemove");
+      const button = document.getElementById(replacing ? "confirmReplace" : "confirmRemove");
       button.disabled = true;
       showError("");
       const job = jobToRemove;
+      // Open the tab for the new job now, while the click still counts, so it isn't blocked as a pop-up.
+      const addTab = replacing ? window.open("about:blank", "_blank") : null;
       const field = (value) => String(value || "").replace(/\s+/g, " ").replace(/^#+/, "").trim() || "_No response_";
       const body = [
         ["Title", job.title], ["Company", job.company], ["Job link", job.url],
-        ["Reason", reason], ["Note", reason === "Other" ? note : ""],
+        ["Reason", reason], ["Note", reason === "Other" || reason === "Replaced" ? note : ""],
       ].map(([label, value]) => `### ${label}\n\n${field(value)}`).join("\n\n");
 
       try {
@@ -578,6 +611,7 @@
         if (!res.ok) throw new Error(`GitHub returned an error (${res.status}). Try again in a minute.`);
       } catch (e) {
         button.disabled = false;
+        if (addTab) addTab.close();
         return showError(e.message.startsWith("GitHub") ? e.message : "Couldn't reach GitHub. Check your connection and try again.");
       }
 
@@ -585,6 +619,13 @@
       const pending = getPending();
       pending.push({ title: job.title, company: job.company, url: job.url, at: Date.now() });
       localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+      if (replacing) {
+        // The new job is scored from its full description, so finish adding it in GitHub's Add a job form.
+        const params = new URLSearchParams({ template: "add-job.yml", url: newUrl, company: job.company || "" });
+        const addUrl = `https://github.com/${REPO}/issues/new?${params}`;
+        if (addTab) addTab.location.href = addUrl;
+        else window.open(addUrl, "_blank");
+      }
       dialog.close();
       render();
     });

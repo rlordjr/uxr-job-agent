@@ -22,7 +22,7 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 TIMEOUT = 15
-BLOCKED_HOSTS = ("linkedin.com", "indeed.com", "glassdoor.com", "ziprecruiter.com", "adzuna.")
+BLOCKED_HOSTS = ("linkedin.com", "indeed.com", "glassdoor.com", "ziprecruiter.com", "adzuna.", "metacareers.com")
 WORKPLACE_LABELS = {"remote": "Remote", "hybrid": "Hybrid", "telecommute": "Remote"}
 
 

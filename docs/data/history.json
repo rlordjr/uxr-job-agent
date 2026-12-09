@@ -1,923 +1,6 @@
 {
   "runs": [
     {
-      "run_date": "2026-11-08",
-      "jobs": [
-        {
-          "title": "Senior UX Researcher - (Remote)",
-          "company": "Eliassen Group",
-          "location": "Richmond, VA",
-          "region": "united_states",
-          "posted_at": "2026-11-06T00:00:00.000Z",
-          "match_score": 94.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-11-08",
-          "is_new": true,
-          "url": "https://bebee.com/us/jobs/senior-ux-researcher-remote-eliassen-group-richmond-va--jooble--166600984041796056",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "interview, interviews, ai-assisted",
-            "leadership": "Leadership signals: strategy, leadership, influence, partner, decision",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "interview",
-              "interviews",
-              "ai-assisted"
-            ],
-            "matched_leadership_list": [
-              "strategy",
-              "leadership",
-              "influence",
-              "partner",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "Mixed Methods User Researcher",
-          "company": "EvenUp",
-          "location": "Bend, OR",
-          "region": "united_states",
-          "posted_at": "2026-11-05T00:00:00.000Z",
-          "match_score": 93.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-11-08",
-          "is_new": true,
-          "url": "https://www.learn4good.com/jobs/bend/oregon/info_technology/5594180736/e/",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "interview, interviews, qualitative, mixed methods, research ops",
-            "leadership": "Leadership signals: leadership, influence, partner, roadmap, decision",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "interview",
-              "interviews",
-              "qualitative",
-              "mixed methods",
-              "research ops"
-            ],
-            "matched_leadership_list": [
-              "leadership",
-              "influence",
-              "partner",
-              "roadmap",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "UX Researcher",
-          "company": "Cadmus, LLC",
-          "location": "Highland Beach, MD",
-          "region": "united_states",
-          "posted_at": "2026-11-06T00:00:00.000Z",
-          "match_score": 92.0,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-11-08",
-          "is_new": true,
-          "url": "https://us.trabajo.org/job-5381-d5d4b09b40c92906d28bf2bf79fc31f5",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "interview, interviews, qualitative, usability, workshop",
-            "leadership": "Leadership signals: stakeholder, strategy, influence, cross-functional, partner",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "interview",
-              "interviews",
-              "qualitative",
-              "usability",
-              "workshop",
-              "workshops",
-              "discovery"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "strategy",
-              "influence",
-              "cross-functional",
-              "partner",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "User Experience; UX) Designer & Researcher",
-          "company": "Concept Solutions",
-          "location": "Blacksburg, VA",
-          "region": "united_states",
-          "posted_at": "2026-11-05T00:00:00.000Z",
-          "match_score": 88.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-11-08",
-          "is_new": true,
-          "url": "https://www.learn4good.com/jobs/blacksburg/virginia/info_technology/5599778281/e/",
-          "signals": {
-            "role": "Strong product/experience research title match",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "interview, interviews, usability, discovery",
-            "leadership": "Leadership signals: stakeholder, partner, decision",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "interview",
-              "interviews",
-              "usability",
-              "discovery"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "partner",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "Senior UX Researcher: AI Agent Console & Core Pillars",
-          "company": "Design Better Podcast",
-          "location": "New York, NY",
-          "region": "united_states",
-          "posted_at": "2026-11-05T00:00:00.000Z",
-          "match_score": 86.0,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-11-08",
-          "is_new": true,
-          "url": "https://www.jobleads.com/us/job/senior-ux-researcher-ai-agent-console-core-pillars--new-york--ec485e826f0099ec59f564d262d89b5c5",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "qualitative, ai-assisted",
-            "leadership": "Leadership signals: cross-functional, partner, decision",
-            "work_arrangement": "Hybrid (from description)",
-            "matched_methods_list": [
-              "qualitative",
-              "ai-assisted"
-            ],
-            "matched_leadership_list": [
-              "cross-functional",
-              "partner",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "Senior Design Researcher Remote & Open Source UX Insights",
-          "company": "Higlobe, Inc.",
-          "location": "New York, NY",
-          "region": "united_states",
-          "posted_at": "2026-11-05T00:00:00.000Z",
-          "match_score": 78.25,
-          "fit_tier": "Good fit",
-          "first_seen": "2026-11-08",
-          "is_new": true,
-          "url": "https://bebee.com/us/jobs/senior-design-researcher-remote-open-source-ux-insights-higlobe-inc-new-york--lensa-7428_a0159c8397af97cec81463022bbd5272744abd901f158960c43af25134eaa1c0",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "qualitative",
-            "leadership": "Leadership signals: strategy, cross-functional",
-            "work_arrangement": "Remote (from description)",
-            "matched_methods_list": [
-              "qualitative"
-            ],
-            "matched_leadership_list": [
-              "strategy",
-              "cross-functional"
-            ]
-          }
-        },
-        {
-          "title": "Senior User Researcher - Remote, Security Cleared",
-          "company": "Remote Genie",
-          "location": "Unknown",
-          "region": "united_states",
-          "posted_at": "2026-11-05T00:00:00.000Z",
-          "match_score": 67.0,
-          "fit_tier": "Marginal fit",
-          "first_seen": "2026-11-08",
-          "is_new": true,
-          "url": "https://uk.jobrapido.com/jobpreview/818043283568590848",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "No specific qualitative methods highlighted",
-            "leadership": "Standard individual contributor scope",
-            "work_arrangement": "Not stated",
-            "matched_methods_list": [],
-            "matched_leadership_list": []
-          }
-        },
-        {
-          "title": "Senior UX Researcher/Designer - Product Configuration",
-          "company": "Insight Global",
-          "location": "Beachwood, Cuyahoga County",
-          "region": "united_states",
-          "posted_at": "2026-11-07T09:30:15Z",
-          "match_score": 66.25,
-          "fit_tier": "Marginal fit",
-          "first_seen": "2026-11-08",
-          "is_new": true,
-          "url": "https://www.adzuna.com/land/ad/5957138968?se=9AG66nfb8RGui56b5e7cKg&utm_medium=api&utm_source=f5f43b42&v=8BC16E1647B1444C57F7F2A3D773563126BF14D7",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "No specific qualitative methods highlighted",
-            "leadership": "Standard individual contributor scope",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [],
-            "matched_leadership_list": []
-          }
-        },
-        {
-          "title": "Principal UX Researcher, AI Experiences",
-          "company": "Microsoft Corporation",
-          "location": "Mountain View, Santa Clara County",
-          "region": "united_states",
-          "posted_at": "2026-11-07T09:05:58Z",
-          "match_score": 66.25,
-          "fit_tier": "Marginal fit",
-          "first_seen": "2026-11-08",
-          "is_new": true,
-          "url": "https://www.adzuna.com/land/ad/5957065887?se=EPy08nfb8RGD5Iv7NVeOtg&utm_medium=api&utm_source=f5f43b42&v=CA915645A74FF0D1B9EDE70DEABF4E1020C99B3B",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Principal",
-            "methods": "No specific qualitative methods highlighted",
-            "leadership": "Standard individual contributor scope",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [],
-            "matched_leadership_list": []
-          }
-        },
-        {
-          "title": "Mission-Critical UI/UX Researcher",
-          "company": "teKnoluxion Consulting",
-          "location": "Chantilly, VA",
-          "region": "united_states",
-          "posted_at": "2026-11-07T16:00:00.000Z",
-          "match_score": 62.25,
-          "fit_tier": "Marginal fit",
-          "first_seen": "2026-11-08",
-          "is_new": true,
-          "url": "https://us.trabajo.org/job-5381-8bfdde01c22b7117c0dff2a36b456a4a",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "No specific qualitative methods highlighted",
-            "leadership": "Standard individual contributor scope",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [],
-            "matched_leadership_list": []
-          }
-        },
-        {
-          "title": "Senior UX Research Programs Lead - Equity & Strategy",
-          "company": "Google LLC",
-          "location": "New York, NY",
-          "region": "united_states",
-          "posted_at": "2026-11-05T00:00:00.000Z",
-          "match_score": 61.75,
-          "fit_tier": "Marginal fit",
-          "first_seen": "2026-11-08",
-          "is_new": true,
-          "url": "https://www.jobleads.com/us/job/senior-ux-research-programs-lead-equity-strategy--new-york--e06ddb71f44bb636e9e6de74004ffaf27",
-          "signals": {
-            "role": "General research title",
-            "seniority": "Seniority level: Senior, Lead",
-            "methods": "No specific qualitative methods highlighted",
-            "leadership": "Leadership signals: strategy, partner",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [],
-            "matched_leadership_list": [
-              "strategy",
-              "partner"
-            ]
-          }
-        },
-        {
-          "title": "User Experience Researcher",
-          "company": "Realtime Recruitment",
-          "location": "US",
-          "region": "united_states",
-          "posted_at": "2026-11-08T03:08:03Z",
-          "match_score": 61.25,
-          "fit_tier": "Marginal fit",
-          "first_seen": "2026-11-08",
-          "is_new": true,
-          "url": "https://www.adzuna.com/land/ad/5957895467?se=_ien5nfb8RGVjuGsIZmUKQ&utm_medium=api&utm_source=f5f43b42&v=140EA6D96357BBD60F88B181098F6BED55EF77AA",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "No specific qualitative methods highlighted",
-            "leadership": "Standard individual contributor scope",
-            "work_arrangement": "Not stated",
-            "matched_methods_list": [],
-            "matched_leadership_list": []
-          }
-        },
-        {
-          "title": "UX Designer Exp Research - Patient and Family Engagement",
-          "company": "Tampa General Hospital",
-          "location": "East Lake-Orient Park, Hillsborough County",
-          "region": "united_states",
-          "posted_at": "2026-11-08T01:19:57Z",
-          "match_score": 56.5,
-          "fit_tier": "Marginal fit",
-          "first_seen": "2026-11-08",
-          "is_new": true,
-          "url": "https://www.adzuna.com/details/5957786207?utm_medium=api&utm_source=f5f43b42",
-          "signals": {
-            "role": "General research title",
-            "seniority": "Unspecified seniority",
-            "methods": "interview, interviews",
-            "leadership": "Leadership signals: strategy",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "interview",
-              "interviews"
-            ],
-            "matched_leadership_list": [
-              "strategy"
-            ]
-          }
-        },
-        {
-          "title": "Senior UX Researcher, Core Pillars",
-          "company": "Datadog",
-          "location": "New York, New York, USA",
-          "region": "united_states",
-          "posted_at": "2026-10-30T09:35:26-04:00",
-          "match_score": 99.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-10-31",
-          "is_new": false,
-          "url": "https://careers.datadoghq.com/detail/8335306/?gh_jid=8335306",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "interview, qualitative, discovery, ai-assisted",
-            "leadership": "Leadership signals: stakeholder, strategy, influence, partner, decision",
-            "work_arrangement": "Hybrid (from description)",
-            "matched_methods_list": [
-              "interview",
-              "qualitative",
-              "discovery",
-              "ai-assisted"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "strategy",
-              "influence",
-              "partner",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "Senior User Experience Researcher",
-          "company": "Charles Schwab",
-          "location": "Austin, TX",
-          "region": "united_states",
-          "posted_at": "2026-11-08T02:00:00.000Z",
-          "match_score": 99.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-10-08",
-          "is_new": false,
-          "url": "https://www.uxrhunt.com/companies/charles-schwab/jobs/senior-user-experience-researcher-361d6257cbc8406fa237071fffe4e147",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "qualitative, moderated, unmoderated, workshop, workshops",
-            "leadership": "Leadership signals: stakeholder, strategy, cross-functional, partner, decision",
-            "work_arrangement": "Hybrid (from description)",
-            "matched_methods_list": [
-              "qualitative",
-              "moderated",
-              "unmoderated",
-              "workshop",
-              "workshops",
-              "generative"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "strategy",
-              "cross-functional",
-              "partner",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "Lead UX Researcher",
-          "company": "Condé Nast",
-          "location": "Adelphi, MD",
-          "region": "united_states",
-          "posted_at": "2026-11-06T00:00:00.000Z",
-          "match_score": 99.0,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-11-07",
-          "is_new": false,
-          "url": "https://www.ziprecruiter.com/c/cond%C3%A9-nast/Job/Lead-UX-Researcher/-in-Adelphi,MD?jid=fed1f80c0b55519e",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Lead",
-            "methods": "qualitative, synthesis, workshop, workshops, discovery",
-            "leadership": "Leadership signals: stakeholder, strategy, leadership, coaching, mentoring",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "qualitative",
-              "synthesis",
-              "workshop",
-              "workshops",
-              "discovery",
-              "ai-assisted"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "strategy",
-              "leadership",
-              "coaching",
-              "mentoring",
-              "influence",
-              "cross-functional",
-              "partner",
-              "roadmap",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "Principal UX Researcher",
-          "company": "Athenahealth",
-          "location": "Boston, MA",
-          "region": "united_states",
-          "posted_at": "2026-11-06T00:00:00.000Z",
-          "match_score": 98.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-10-15",
-          "is_new": false,
-          "url": "https://careers.athenahealth.com/us/en/job/R15513/Principal-UX-Researcher",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Principal",
-            "methods": "qualitative, synthesis, workshop, workshops, discovery",
-            "leadership": "Leadership signals: stakeholder, strategy, coaching, partner, decision",
-            "work_arrangement": "Hybrid (from description)",
-            "matched_methods_list": [
-              "qualitative",
-              "synthesis",
-              "workshop",
-              "workshops",
-              "discovery"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "strategy",
-              "coaching",
-              "partner",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "Senior UX Researcher – Pharma (m/f/d)",
-          "company": "SHOP APOTHEKE EUROPE",
-          "location": "Remote - Anywhere",
-          "region": "united_states",
-          "posted_at": "2026-11-07T00:00:00.000Z",
-          "match_score": 97.0,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-11-07",
-          "is_new": false,
-          "url": "https://jobgether.com/offer/6aeeb78d1c8aea01fb9271d0-senior-ux-researcher---pharma-m-f-d",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "interview, interviews, qualitative, usability, synthesis",
-            "leadership": "Leadership signals: stakeholder, strategy, influence, cross-functional, decision",
-            "work_arrangement": "Remote",
-            "matched_methods_list": [
-              "interview",
-              "interviews",
-              "qualitative",
-              "usability",
-              "synthesis"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "strategy",
-              "influence",
-              "cross-functional",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "SteerBridge is hiring: UX Researcher in Vienna",
-          "company": "SteerBridge",
-          "location": "Vienna, VA",
-          "region": "united_states",
-          "posted_at": "2026-11-08T00:00:00.000Z",
-          "match_score": 94.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-11-03",
-          "is_new": false,
-          "url": "https://www.recruit.net/job/steerbridge-is-ux-researcher-vienna-jobs/BA3AB0ED520C694F",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "interview, interviews, qualitative, usability, synthesis",
-            "leadership": "Leadership signals: stakeholder, strategy, leadership, partner, decision",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "interview",
-              "interviews",
-              "qualitative",
-              "usability",
-              "synthesis",
-              "discovery"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "strategy",
-              "leadership",
-              "partner",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "User Experience Design Researcher",
-          "company": "Nextens",
-          "location": "Asheville, NC",
-          "region": "united_states",
-          "posted_at": "2026-11-05T00:00:00.000Z",
-          "match_score": 94.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-11-07",
-          "is_new": false,
-          "url": "https://www.learn4good.com/jobs/asheville/north-carolina/info_technology/5595350918/e/",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "interview, interviews, usability, discovery, ai-assisted",
-            "leadership": "Leadership signals: stakeholder, strategy, leadership, cross-functional, partner",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "interview",
-              "interviews",
-              "usability",
-              "discovery",
-              "ai-assisted",
-              "generative"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "strategy",
-              "leadership",
-              "cross-functional",
-              "partner",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "User Researcher",
-          "company": "Roblox",
-          "location": "San Mateo, CA",
-          "region": "united_states",
-          "posted_at": "2026-11-07T19:00:00.000Z",
-          "match_score": 84.75,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-09-30",
-          "is_new": false,
-          "url": "https://www.ziprecruiter.com/c/Roblox/Job/User-Researcher/-in-San-Mateo,CA?jid=c2b248a00be10f32",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "qualitative, generative",
-            "leadership": "Leadership signals: stakeholder, strategy, leadership, cross-functional, partner",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "qualitative",
-              "generative"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "strategy",
-              "leadership",
-              "cross-functional",
-              "partner",
-              "roadmap",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "Senior UX Researcher",
-          "company": "American Express",
-          "location": "Grand Central, Manhattan",
-          "region": "united_states",
-          "posted_at": "2026-10-29T08:30:29Z",
-          "match_score": 81.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-10-29",
-          "is_new": false,
-          "url": "https://www.adzuna.com/land/ad/5945666224?se=qK1v5Hfb8RGMj86c16zqBQ&utm_medium=api&utm_source=f5f43b42&v=67A4542A6C779B929E67C2139E97D75BD7A41633",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "No specific qualitative methods highlighted",
-            "leadership": "Leadership signals: strategy, influence, cross-functional, decision",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [],
-            "matched_leadership_list": [
-              "strategy",
-              "influence",
-              "cross-functional",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "UX Researcher",
-          "company": "Horizontal Talent",
-          "location": "Foster City, San Mateo County",
-          "region": "united_states",
-          "posted_at": "2026-11-04T11:35:55Z",
-          "match_score": 80.0,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-11-06",
-          "is_new": false,
-          "url": "https://www.adzuna.com/land/ad/5953185513?se=giJz4nfb8RGJ_5m-0JeM1g&utm_medium=api&utm_source=f5f43b42&v=44E68427A663E5FD4D54105D7857DAC79AAD22F3",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "discovery",
-            "leadership": "Leadership signals: stakeholder, influence, cross-functional, partner",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "discovery"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "influence",
-              "cross-functional",
-              "partner"
-            ]
-          }
-        },
-        {
-          "title": "UX Researcher – User Experience and Product Strategy Specialist",
-          "company": "Staff Perm",
-          "location": "Richardson, Dallas",
-          "region": "united_states",
-          "posted_at": "2026-10-21T03:24:37Z",
-          "match_score": 79.25,
-          "fit_tier": "Good fit",
-          "first_seen": "2026-09-23",
-          "is_new": false,
-          "url": "https://www.adzuna.com/details/5936366238?utm_medium=api&utm_source=f5f43b42",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "interview, interviews, usability",
-            "leadership": "Leadership signals: strategy",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "interview",
-              "interviews",
-              "usability"
-            ],
-            "matched_leadership_list": [
-              "strategy"
-            ]
-          }
-        },
-        {
-          "title": "UX Researcher (W2 only)",
-          "company": "New Millennium Consulting",
-          "location": "US",
-          "region": "united_states",
-          "posted_at": "2026-10-16T13:48:33Z",
-          "match_score": 75.25,
-          "fit_tier": "Good fit",
-          "first_seen": "2026-10-17",
-          "is_new": false,
-          "url": "https://www.adzuna.com/land/ad/5931016074?se=qK1v5Hfb8RGMj86c16zqBQ&utm_medium=api&utm_source=f5f43b42&v=4A8AF8892FEF567F9A5ADD7A702B4EF98D5BF772",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "qualitative",
-            "leadership": "Leadership signals: stakeholder, roadmap",
-            "work_arrangement": "Not stated",
-            "matched_methods_list": [
-              "qualitative"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "roadmap"
-            ]
-          }
-        },
-        {
-          "title": "Senior User Experience Researcher",
-          "company": "Insomniac Games",
-          "location": "US",
-          "region": "united_states",
-          "posted_at": "2026-10-29T02:14:01Z",
-          "match_score": 74.75,
-          "fit_tier": "Good fit",
-          "first_seen": "2026-10-29",
-          "is_new": false,
-          "url": "https://www.adzuna.com/details/5945381222?utm_medium=api&utm_source=f5f43b42",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "usability",
-            "leadership": "Leadership signals: partner",
-            "work_arrangement": "Not stated",
-            "matched_methods_list": [
-              "usability"
-            ],
-            "matched_leadership_list": [
-              "partner"
-            ]
-          }
-        },
-        {
-          "title": "Lead UX Researcher",
-          "company": "Kforce Technology Staffing",
-          "location": "Fort Sam Houston, Bexar County",
-          "region": "united_states",
-          "posted_at": "2026-11-03T21:06:18Z",
-          "match_score": 73.75,
-          "fit_tier": "Good fit",
-          "first_seen": "2026-11-04",
-          "is_new": false,
-          "url": "https://www.adzuna.com/land/ad/5952255978?se=giJz4nfb8RGJ_5m-0JeM1g&utm_medium=api&utm_source=f5f43b42&v=DD58D917200A347F45890370E04A8662C1121A2F",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Lead",
-            "methods": "No specific qualitative methods highlighted",
-            "leadership": "Leadership signals: cross-functional, partner",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [],
-            "matched_leadership_list": [
-              "cross-functional",
-              "partner"
-            ]
-          }
-        },
-        {
-          "title": "Sr. UX Researcher",
-          "company": "TEKsystems",
-          "location": "Five Points, Wake County",
-          "region": "united_states",
-          "posted_at": "2026-10-29T08:37:43Z",
-          "match_score": 73.75,
-          "fit_tier": "Good fit",
-          "first_seen": "2026-10-29",
-          "is_new": false,
-          "url": "https://www.adzuna.com/land/ad/5945702449?se=qK1v5Hfb8RGMj86c16zqBQ&utm_medium=api&utm_source=f5f43b42&v=B7C6F2563BA2E6C6C03A00A24D388922D029E30D",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Sr",
-            "methods": "No specific qualitative methods highlighted",
-            "leadership": "Leadership signals: strategy, partner",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [],
-            "matched_leadership_list": [
-              "strategy",
-              "partner"
-            ]
-          }
-        },
-        {
-          "title": "User Researchers: Paid Interview on Workflows and Tooling Needs",
-          "company": "Terac",
-          "location": "US",
-          "region": "united_states",
-          "posted_at": "2026-10-31T05:35:40Z",
-          "match_score": 73.25,
-          "fit_tier": "Good fit",
-          "first_seen": "2026-11-06",
-          "is_new": false,
-          "url": "https://www.adzuna.com/details/5947851329?utm_medium=api&utm_source=f5f43b42",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "interview, synthesis",
-            "leadership": "Leadership signals: influence",
-            "work_arrangement": "Not stated",
-            "matched_methods_list": [
-              "interview",
-              "synthesis"
-            ],
-            "matched_leadership_list": [
-              "influence"
-            ]
-          }
-        },
-        {
-          "title": "UX Researcher",
-          "company": "Stefanini",
-          "location": "Dearborn, Wayne County",
-          "region": "united_states",
-          "posted_at": "2026-10-29T18:56:26Z",
-          "match_score": 72.5,
-          "fit_tier": "Good fit",
-          "first_seen": "2026-10-30",
-          "is_new": false,
-          "url": "https://www.adzuna.com/land/ad/5946155732?se=giJz4nfb8RGJ_5m-0JeM1g&utm_medium=api&utm_source=f5f43b42&v=BDD4144EB5D8B5929C91E5656C64FC7FB4CB84A9",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "qualitative",
-            "leadership": "Leadership signals: stakeholder, partner",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "qualitative"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "partner"
-            ]
-          }
-        },
-        {
-          "title": "Sr. Staff Qualitative Product Researcher, Ads",
-          "company": "Pinterest",
-          "location": "Seattle, King County",
-          "region": "united_states",
-          "posted_at": "2026-11-01T03:59:38Z",
-          "match_score": 71.0,
-          "fit_tier": "Good fit",
-          "first_seen": "2026-10-31",
-          "is_new": false,
-          "url": "https://www.adzuna.com/details/5948958218?utm_medium=api&utm_source=f5f43b42",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Sr, Staff",
-            "methods": "qualitative",
-            "leadership": "Standard individual contributor scope",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "qualitative"
-            ],
-            "matched_leadership_list": []
-          }
-        },
-        {
-          "title": "Staff Qualitative Product Researcher, Ads Integrity",
-          "company": "Pinterest",
-          "location": "Chicago, Cook County",
-          "region": "united_states",
-          "posted_at": "2026-11-01T06:03:01Z",
-          "match_score": 71.0,
-          "fit_tier": "Good fit",
-          "first_seen": "2026-10-31",
-          "is_new": false,
-          "url": "https://www.adzuna.com/details/5949088894?utm_medium=api&utm_source=f5f43b42",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Staff",
-            "methods": "qualitative",
-            "leadership": "Standard individual contributor scope",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "qualitative"
-            ],
-            "matched_leadership_list": []
-          }
-        },
-        {
-          "title": "Principal User Experience Researcher",
-          "company": "Fidelity",
-          "location": "Westlake, Denton County",
-          "region": "united_states",
-          "posted_at": "2026-10-16T03:27:31Z",
-          "match_score": 71.0,
-          "fit_tier": "Good fit",
-          "first_seen": "2026-10-16",
-          "is_new": false,
-          "url": "https://www.adzuna.com/details/5930204638?utm_medium=api&utm_source=f5f43b42",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Principal",
-            "methods": "qualitative",
-            "leadership": "Standard individual contributor scope",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "qualitative"
-            ],
-            "matched_leadership_list": []
-          }
-        }
-      ]
-    },
-    {
       "run_date": "2026-11-09",
       "jobs": [
         {
@@ -24660,7 +23743,970 @@
           "issue": 12
         }
       ]
+    },
+    {
+      "run_date": "2026-12-09",
+      "jobs": [
+        {
+          "title": "Senior UX Researcher: AI-Driven Research Leader (Remote)",
+          "company": "Remote Jobs",
+          "location": "Anywhere",
+          "region": "united_states",
+          "posted_at": "2026-12-07T00:00:00.000Z",
+          "match_score": 94.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.jobleads.com/us/job/senior-ux-researcher-ai-driven-research-leader-remote--new-york--e2b99250d75c619b8d26a246774c3755a",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior, Lead",
+            "methods": "interview, qualitative, synthesis",
+            "leadership": "Leadership signals: stakeholder, partner, roadmap, decision",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "interview",
+              "qualitative",
+              "synthesis"
+            ],
+            "matched_leadership_list": [
+              "stakeholder",
+              "partner",
+              "roadmap",
+              "decision"
+            ]
+          }
+        },
+        {
+          "title": "Experience Research & Design Lead – Join Our Design Team",
+          "company": "Horizontal Talent",
+          "location": "Irving, TX",
+          "region": "united_states",
+          "posted_at": "2026-12-06T00:00:00.000Z",
+          "match_score": 90.75,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://talents.vaia.com/companies/horizontal-talent/irving/experience-research-design-lead-join-our-design-team-274958303/",
+          "signals": {
+            "role": "UX research responsibilities described in role content",
+            "seniority": "Seniority level: Lead",
+            "methods": "interview, interviews, usability, synthesis, workshop",
+            "leadership": "Leadership signals: stakeholder, strategy, leadership, influence, cross-functional",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "interview",
+              "interviews",
+              "usability",
+              "synthesis",
+              "workshop",
+              "workshops",
+              "ethnography",
+              "generative"
+            ],
+            "matched_leadership_list": [
+              "stakeholder",
+              "strategy",
+              "leadership",
+              "influence",
+              "cross-functional",
+              "partner",
+              "roadmap",
+              "decision"
+            ]
+          }
+        },
+        {
+          "title": "Senior Product Researcher, Customer Experience",
+          "company": "DoubleVerify",
+          "location": "US",
+          "region": "united_states",
+          "posted_at": "2026-12-09T07:24:15Z",
+          "match_score": 85.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.adzuna.com/details/5995895951?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "None in preview (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Not stated",
+            "matched_methods_list": [],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "Senior UX Researcher, Venmo Product Innovation",
+          "company": "PayPal",
+          "location": "Austin, TX",
+          "region": "united_states",
+          "posted_at": "2026-12-08T00:00:00.000Z",
+          "match_score": 85.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://talents.vaia.com/companies/paypal/austin/senior-ux-researcher-venmo-product-innovation-276131401/",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "None in preview (description cut off)",
+            "leadership": "Leadership signals: roadmap, decision (description cut off)",
+            "work_arrangement": "Hybrid (from description)",
+            "matched_methods_list": [],
+            "matched_leadership_list": [
+              "roadmap",
+              "decision"
+            ]
+          }
+        },
+        {
+          "title": "Senior UX Researcher - AI-Driven, Remote (APAC)",
+          "company": "ServiceNow",
+          "location": "Anywhere",
+          "region": "united_states",
+          "posted_at": "2026-12-07T00:00:00.000Z",
+          "match_score": 85.0,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.jobleads.com/us/job/senior-ux-researcher-ai-driven-remote-apac--united-states--ecb9b50c01bb106b5232fa77440890a02",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "discovery (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "discovery"
+            ],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "Senior UX Researcher II",
+          "company": "The Coca-Cola Company",
+          "location": "Atlanta, Fulton County",
+          "region": "united_states",
+          "posted_at": "2026-12-09T08:19:35Z",
+          "match_score": 84.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.adzuna.com/land/ad/5996030858?se=JGuK3u3z8RGlS_ufbkt3EA&utm_medium=api&utm_source=f5f43b42&v=A3E32143025CD058EEEF7356CDC016CA0445CCF8",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "None in preview (description cut off)",
+            "leadership": "Leadership signals: cross-functional (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [],
+            "matched_leadership_list": [
+              "cross-functional"
+            ]
+          }
+        },
+        {
+          "title": "Senior UX Researcher II",
+          "company": "Coca-Cola",
+          "location": "Atlanta, Fulton County",
+          "region": "united_states",
+          "posted_at": "2026-12-09T06:39:01Z",
+          "match_score": 84.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.adzuna.com/details/5995874685?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "None in preview (description cut off)",
+            "leadership": "Leadership signals: cross-functional (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [],
+            "matched_leadership_list": [
+              "cross-functional"
+            ]
+          }
+        },
+        {
+          "title": "Senior UX Research Operations & AI Programs Lead",
+          "company": "Salesforce, Inc.",
+          "location": "Atlanta, GA",
+          "region": "united_states",
+          "posted_at": "2026-12-08T23:00:00.000Z",
+          "match_score": 84.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.jobleads.com/us/job/senior-ux-research-operations-ai-programs-lead--atlanta--e3582dd5aa7989d90e67bf0cb4fadb27c",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior, Lead",
+            "methods": "None in preview (description cut off)",
+            "leadership": "Leadership signals: partner (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [],
+            "matched_leadership_list": [
+              "partner"
+            ]
+          }
+        },
+        {
+          "title": "Enterprise UX Research Leader: Strategy & Insights",
+          "company": "CAI Cox Automotive Corp Svcs., LLC",
+          "location": "Atlanta, GA",
+          "region": "united_states",
+          "posted_at": "2026-12-06T00:00:00.000Z",
+          "match_score": 80.75,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.jobleads.com/us/job/enterprise-ux-research-leader-strategy-insights--atlanta--ec358adadfcbcbabb50f9988ff1e35419",
+          "signals": {
+            "role": "UX research responsibilities described in role content",
+            "seniority": "Seniority level: Lead",
+            "methods": "discovery (description cut off)",
+            "leadership": "Leadership signals: strategy, influence, decision",
+            "work_arrangement": "Remote (from description)",
+            "matched_methods_list": [
+              "discovery"
+            ],
+            "matched_leadership_list": [
+              "strategy",
+              "influence",
+              "decision"
+            ]
+          }
+        },
+        {
+          "title": "UI/UX Researcher",
+          "company": "Purplejack Technologies LLC",
+          "location": "Schiller Park, Cook County",
+          "region": "united_states",
+          "posted_at": "2026-12-08T13:30:41Z",
+          "match_score": 79.25,
+          "fit_tier": "Good fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.adzuna.com/land/ad/5994890718?se=JGuK3u3z8RGlS_ufbkt3EA&utm_medium=api&utm_source=f5f43b42&v=3D0646EEC82401DFB0B51B097C9BA7CEEED981F5",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Mid/Senior researcher level",
+            "methods": "synthesis (description cut off)",
+            "leadership": "Leadership signals: stakeholder (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "synthesis"
+            ],
+            "matched_leadership_list": [
+              "stakeholder"
+            ]
+          }
+        },
+        {
+          "title": "UX Researcher \\ Hardware Engineer",
+          "company": "Dexian LLC",
+          "location": "Times Square, King County",
+          "region": "united_states",
+          "posted_at": "2026-12-08T13:28:57Z",
+          "match_score": 79.25,
+          "fit_tier": "Good fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.adzuna.com/land/ad/5994889339?se=JGuK3u3z8RGlS_ufbkt3EA&utm_medium=api&utm_source=f5f43b42&v=598F4F1AD2C7016AF008D8D06C757CB539F1FE4B",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Mid/Senior researcher level",
+            "methods": "None in preview (description cut off)",
+            "leadership": "Leadership signals: partner (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [],
+            "matched_leadership_list": [
+              "partner"
+            ]
+          }
+        },
+        {
+          "title": "User Researcher",
+          "company": "CareerVillage",
+          "location": "US",
+          "region": "united_states",
+          "posted_at": "2026-12-09T01:25:30Z",
+          "match_score": 79.25,
+          "fit_tier": "Good fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.adzuna.com/details/5995611784?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Mid/Senior researcher level",
+            "methods": "discovery (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Not stated",
+            "matched_methods_list": [
+              "discovery"
+            ],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "Platform Research & Design Strategy Lead",
+          "company": "Coinbase, Inc.",
+          "location": "Bridgeport, CT",
+          "region": "united_states",
+          "posted_at": "2026-12-07T00:00:00.000Z",
+          "match_score": 72.0,
+          "fit_tier": "Good fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.learn4good.com/jobs/bridgeport/connecticut/research_and_development/5714921325/e/",
+          "signals": {
+            "role": "UX research responsibilities described in role content",
+            "seniority": "Seniority level: Lead",
+            "methods": "No specific qualitative methods highlighted",
+            "leadership": "Leadership signals: strategy, influence, roadmap",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [],
+            "matched_leadership_list": [
+              "strategy",
+              "influence",
+              "roadmap"
+            ]
+          }
+        },
+        {
+          "title": "Paid User Study Participants – Smart Glasses Research",
+          "company": "Rezolve Mobile Commerce Inc.",
+          "location": "Textile Finance, Los Angeles County",
+          "region": "united_states",
+          "posted_at": "2026-11-25T18:22:15Z",
+          "match_score": 62.25,
+          "fit_tier": "Marginal fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.adzuna.com/land/ad/5978874005?se=smVv5O3z8RGCq-5AxJMd6g&utm_medium=api&utm_source=f5f43b42&v=3A081286B3A3C4087799540C89C1F30C8A8A6360",
+          "signals": {
+            "role": "General research title",
+            "seniority": "Unspecified seniority",
+            "methods": "None in preview (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "Web Designer / Product Research",
+          "company": "ProForm Technologies",
+          "location": "Willowbrook, DuPage County",
+          "region": "united_states",
+          "posted_at": "2026-12-04T22:30:09Z",
+          "match_score": 62.25,
+          "fit_tier": "Marginal fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.adzuna.com/land/ad/5990357632?se=DsWC6O3z8RGCq-5AxJMd6g&utm_medium=api&utm_source=f5f43b42&v=A37EAA2A858F5EA21B96F38079104E52E8827D69",
+          "signals": {
+            "role": "General research title",
+            "seniority": "Unspecified seniority",
+            "methods": "None in preview (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "Research Scientist, Protein Design & Engineering",
+          "company": "Dayhoff Labs",
+          "location": "Cambridge, Middlesex County",
+          "region": "united_states",
+          "posted_at": "2026-11-11T07:35:00Z",
+          "match_score": 62.25,
+          "fit_tier": "Marginal fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.adzuna.com/details/5961578108?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "General research title",
+            "seniority": "Unspecified seniority",
+            "methods": "synthesis (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "synthesis"
+            ],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "UX Researcher/Designer",
+          "company": "Salt",
+          "location": "Toronto, Ontario",
+          "region": "canada_caribbean",
+          "posted_at": "2026-12-08T23:09:36Z",
+          "match_score": 75.0,
+          "fit_tier": "Good fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.adzuna.ca/details/5995396183?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Mid/Senior researcher level",
+            "methods": "user journey (description cut off)",
+            "leadership": "Leadership signals: decision (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "user journey"
+            ],
+            "matched_leadership_list": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "title": "Graduate Research Assistant - Urban Design & Climate Resilience Research Assistant (Masters)",
+          "company": "University of Waterloo",
+          "location": "Waterloo region, Ontario",
+          "region": "canada_caribbean",
+          "posted_at": "2026-12-09T05:29:56Z",
+          "match_score": 60.5,
+          "fit_tier": "Marginal fit",
+          "first_seen": "2026-12-09",
+          "is_new": true,
+          "url": "https://www.adzuna.ca/details/5995846766?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "General research title",
+            "seniority": "Unspecified seniority",
+            "methods": "None in preview (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "Human-Centered Design (HCD) Lead, UI/UX Researcher",
+          "company": "Leidos",
+          "location": "Baltimore, MD",
+          "region": "united_states",
+          "posted_at": "2026-12-07T00:00:00.000Z",
+          "match_score": 98.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-09-30",
+          "is_new": false,
+          "url": "https://careers.leidos.com/jobs/18277359-human-centered-design-hcd-lead-ui-slash-ux-researcher",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Lead",
+            "methods": "interview, interviews, usability, workshop, workshops",
+            "leadership": "Leadership signals: stakeholder, strategy, leadership, coaching, partner",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "interview",
+              "interviews",
+              "usability",
+              "workshop",
+              "workshops",
+              "discovery",
+              "ai-assisted"
+            ],
+            "matched_leadership_list": [
+              "stakeholder",
+              "strategy",
+              "leadership",
+              "coaching",
+              "partner",
+              "decision"
+            ]
+          }
+        },
+        {
+          "title": "Staff Design Researcher",
+          "company": "Coinbase",
+          "location": "Madison, WI",
+          "region": "united_states",
+          "posted_at": "2026-12-07T00:00:00.000Z",
+          "match_score": 91.5,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-11-22",
+          "is_new": false,
+          "url": "https://talents.vaia.com/companies/coinbase/madison/staff-design-researcher-275060297/",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Staff",
+            "methods": "qualitative, generative",
+            "leadership": "Leadership signals: stakeholder, strategy, leadership, cross-functional, prioritization",
+            "work_arrangement": "Remote (from description)",
+            "matched_methods_list": [
+              "qualitative",
+              "generative"
+            ],
+            "matched_leadership_list": [
+              "stakeholder",
+              "strategy",
+              "leadership",
+              "cross-functional",
+              "prioritization",
+              "partner",
+              "roadmap",
+              "decision"
+            ]
+          }
+        },
+        {
+          "title": "Staff Design Researcher",
+          "company": "Coinbase, Inc.",
+          "location": "Montpelier, VT",
+          "region": "united_states",
+          "posted_at": "2026-12-08T23:00:00.000Z",
+          "match_score": 91.5,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-10-30",
+          "is_new": false,
+          "url": "https://www.jobleads.com/us/job/staff-design-researcher--montpelier--eea4f126f3904b5c87de84a70f55e4fab",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Staff",
+            "methods": "qualitative, generative",
+            "leadership": "Leadership signals: stakeholder, strategy, leadership, cross-functional, prioritization",
+            "work_arrangement": "Remote (from description)",
+            "matched_methods_list": [
+              "qualitative",
+              "generative"
+            ],
+            "matched_leadership_list": [
+              "stakeholder",
+              "strategy",
+              "leadership",
+              "cross-functional",
+              "prioritization",
+              "partner",
+              "roadmap",
+              "decision"
+            ]
+          }
+        },
+        {
+          "title": "United States-User Experience Researcher",
+          "company": "Arthur Lawrence",
+          "location": "San Francisco, CA",
+          "region": "united_states",
+          "posted_at": "2026-12-08T00:00:00.000Z",
+          "match_score": 90.5,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-04",
+          "is_new": false,
+          "url": "https://www.ziprecruiter.com/c/arthur-lawrence/Job/United-States-User-Experience-Researcher/-in-San-Francisco,CA?jid=a1a8ffee8e292304",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Mid/Senior researcher level",
+            "methods": "interview, interviews, qualitative, usability, workshop",
+            "leadership": "Leadership signals: strategy, cross-functional, roadmap",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "interview",
+              "interviews",
+              "qualitative",
+              "usability",
+              "workshop",
+              "workshops"
+            ],
+            "matched_leadership_list": [
+              "strategy",
+              "cross-functional",
+              "roadmap"
+            ]
+          }
+        },
+        {
+          "title": "Sr. UX Product Researcher, AWS Region Services",
+          "company": "Amazon",
+          "location": "New York City, New York",
+          "region": "united_states",
+          "posted_at": "2026-11-26T14:21:00Z",
+          "match_score": 90.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-03",
+          "is_new": false,
+          "url": "https://www.adzuna.com/details/5979981401?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Sr",
+            "methods": "None in preview (description cut off)",
+            "leadership": "Leadership signals: strategy, influence, roadmap, decision",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [],
+            "matched_leadership_list": [
+              "strategy",
+              "influence",
+              "roadmap",
+              "decision"
+            ]
+          }
+        },
+        {
+          "title": "Design Researcher",
+          "company": "Coinbase, Inc.",
+          "location": "Fairfield, CT",
+          "region": "united_states",
+          "posted_at": "2026-12-07T00:00:00.000Z",
+          "match_score": 88.0,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-04",
+          "is_new": false,
+          "url": "https://www.learn4good.com/jobs/fairfield/connecticut/design_and_multimedia/5715856496/e/",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Mid/Senior researcher level",
+            "methods": "qualitative, generative (description cut off)",
+            "leadership": "Leadership signals: stakeholder, strategy, leadership, cross-functional, prioritization",
+            "work_arrangement": "Remote (from description)",
+            "matched_methods_list": [
+              "qualitative",
+              "generative"
+            ],
+            "matched_leadership_list": [
+              "stakeholder",
+              "strategy",
+              "leadership",
+              "cross-functional",
+              "prioritization",
+              "partner",
+              "roadmap",
+              "decision"
+            ]
+          }
+        },
+        {
+          "title": "Senior UX Researcher, Price Perception and Evaluation",
+          "company": "Amazon",
+          "location": "International, King County",
+          "region": "united_states",
+          "posted_at": "2026-11-11T08:11:35Z",
+          "match_score": 86.5,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-11-21",
+          "is_new": false,
+          "url": "https://www.adzuna.com/land/ad/5961630680?se=JGuK3u3z8RGlS_ufbkt3EA&utm_medium=api&utm_source=f5f43b42&v=742A7885D3F8D738484EB25AD18D6D87CF245CF7",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "interview, interviews, usability",
+            "leadership": "Leadership signals: strategy, roadmap (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "interview",
+              "interviews",
+              "usability"
+            ],
+            "matched_leadership_list": [
+              "strategy",
+              "roadmap"
+            ]
+          }
+        },
+        {
+          "title": "Senior UX Researcher — Shape Healthcare Product Strategy",
+          "company": "Health Data Innovations, Inc.",
+          "location": "San Francisco, CA",
+          "region": "united_states",
+          "posted_at": "2026-12-06T00:00:00.000Z",
+          "match_score": 86.5,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-11-25",
+          "is_new": false,
+          "url": "https://www.jobleads.com/us/job/senior-ux-researcher-shape-healthcare-product-strategy--san-francisco--e186fcb7c4b93d822d4c535840c15c5b9",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "interview, interviews, usability",
+            "leadership": "Leadership signals: strategy, partner (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "interview",
+              "interviews",
+              "usability"
+            ],
+            "matched_leadership_list": [
+              "strategy",
+              "partner"
+            ]
+          }
+        },
+        {
+          "title": "Senior UX Researcher",
+          "company": "Symbotic",
+          "location": "US",
+          "region": "united_states",
+          "posted_at": "2026-11-27T09:00:12Z",
+          "match_score": 86.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-11-27",
+          "is_new": false,
+          "url": "https://www.adzuna.com/details/5980810659?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "None in preview (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Not stated",
+            "matched_methods_list": [],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "Staff UX Researcher",
+          "company": "Symbotic",
+          "location": "US",
+          "region": "united_states",
+          "posted_at": "2026-11-27T05:37:49Z",
+          "match_score": 86.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-11-27",
+          "is_new": false,
+          "url": "https://www.adzuna.com/details/5980592926?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Staff",
+            "methods": "None in preview (description cut off)",
+            "leadership": "Leadership signals: strategy (description cut off)",
+            "work_arrangement": "Not stated",
+            "matched_methods_list": [],
+            "matched_leadership_list": [
+              "strategy"
+            ]
+          }
+        },
+        {
+          "title": "Senior UX Researcher, Patient & Provider Experience",
+          "company": "Bask Health",
+          "location": "US",
+          "region": "united_states",
+          "posted_at": "2026-11-12T17:39:21Z",
+          "match_score": 86.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-11-29",
+          "is_new": false,
+          "url": "https://www.adzuna.com/details/5963735592?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "None in preview (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Not stated",
+            "matched_methods_list": [],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "Lead Design Researcher",
+          "company": "Humana",
+          "location": "Grandview Heights, Franklin County",
+          "region": "united_states",
+          "posted_at": "2026-12-09T08:31:08Z",
+          "match_score": 86.0,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-11-12",
+          "is_new": false,
+          "url": "https://www.adzuna.com/land/ad/5996075904?se=xsdq5u3z8RGlIsxci8HGXA&utm_medium=api&utm_source=f5f43b42&v=3D3C450EBBD5C06359D0720960DC7517D3CCE8F3",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Lead",
+            "methods": "None in preview (description cut off)",
+            "leadership": "Leadership signals: strategy (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [],
+            "matched_leadership_list": [
+              "strategy"
+            ]
+          }
+        },
+        {
+          "title": "Senior UX Researcher",
+          "company": "TEKsystems c/o Allegis Group",
+          "location": "Newark, Essex County",
+          "region": "united_states",
+          "posted_at": "2026-12-07T07:31:00Z",
+          "match_score": 85.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-08",
+          "is_new": false,
+          "url": "https://www.adzuna.com/land/ad/5993331829?se=JGuK3u3z8RGlS_ufbkt3EA&utm_medium=api&utm_source=f5f43b42&v=650EEACD774C7F3A17418F3E0058F8D528BC491A",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "qualitative, usability (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "qualitative",
+              "usability"
+            ],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "UX Researcher, Accounts and Ecosystem",
+          "company": "Google",
+          "location": "Mountain View, Santa Clara County",
+          "region": "united_states",
+          "posted_at": "2026-12-03T09:36:03Z",
+          "match_score": 85.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-04",
+          "is_new": false,
+          "url": "https://www.adzuna.com/land/ad/5988156513?se=JIKF4O3z8RGcb_VXqF0NdQ&utm_medium=api&utm_source=f5f43b42&v=EE8C0C729FED2425785030CA72236D430C9FAE47",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Mid/Senior researcher level",
+            "methods": "interview, interviews, usability, moderated, unmoderated",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "interview",
+              "interviews",
+              "usability",
+              "moderated",
+              "unmoderated"
+            ],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "Sr. UX Researcher",
+          "company": "Assistments Foundation Inc",
+          "location": "US",
+          "region": "united_states",
+          "posted_at": "2026-12-04T17:09:51Z",
+          "match_score": 85.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-05",
+          "is_new": false,
+          "url": "https://www.adzuna.com/details/5990000029?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Sr",
+            "methods": "None in preview (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Not stated",
+            "matched_methods_list": [],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "Senior UX Researcher",
+          "company": "Ascensus",
+          "location": "US",
+          "region": "united_states",
+          "posted_at": "2026-12-04T06:17:41Z",
+          "match_score": 85.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-02",
+          "is_new": false,
+          "url": "https://www.adzuna.com/details/5989443733?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "None in preview (description cut off)",
+            "leadership": "Leadership signals: partner (description cut off)",
+            "work_arrangement": "Not stated",
+            "matched_methods_list": [],
+            "matched_leadership_list": [
+              "partner"
+            ]
+          }
+        },
+        {
+          "title": "Senior User Experience Researcher",
+          "company": "Oscar Health",
+          "location": "Los Angeles, Los Angeles County",
+          "region": "united_states",
+          "posted_at": "2026-11-22T07:12:01Z",
+          "match_score": 85.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-11-22",
+          "is_new": false,
+          "url": "https://www.adzuna.com/details/5974992149?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "None in preview (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "Lead User Experience Researcher",
+          "company": "Cisco",
+          "location": "US",
+          "region": "united_states",
+          "posted_at": "2026-12-04T03:05:14Z",
+          "match_score": 85.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-10-25",
+          "is_new": false,
+          "url": "https://www.adzuna.com/details/5989303176?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Lead",
+            "methods": "None in preview (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Not stated",
+            "matched_methods_list": [],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "Principal Product Design Researcher",
+          "company": "Microsoft Corporation",
+          "location": "Redmond, King County",
+          "region": "united_states",
+          "posted_at": "2026-11-11T08:26:45Z",
+          "match_score": 85.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-11-11",
+          "is_new": false,
+          "url": "https://www.adzuna.com/land/ad/5961655889?se=xsdq5u3z8RGlIsxci8HGXA&utm_medium=api&utm_source=f5f43b42&v=82FE3D491A08008C427F671BFD349F959BE9CAC8",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Principal",
+            "methods": "None in preview (description cut off)",
+            "leadership": "Leadership signals: decision (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [],
+            "matched_leadership_list": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "title": "Sr Lead UX Researcher",
+          "company": "Cox Communications",
+          "location": "Atlanta, Fulton County",
+          "region": "united_states",
+          "posted_at": "2026-11-11T01:55:32Z",
+          "match_score": 85.0,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-09-30",
+          "is_new": false,
+          "url": "https://www.adzuna.com/details/5961235589?utm_medium=api&utm_source=f5f43b42",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Sr, Lead",
+            "methods": "None in preview (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Remote (from description)",
+            "matched_methods_list": [],
+            "matched_leadership_list": []
+          }
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-08T21:26:21.683703"
+  "last_updated": "2026-12-09T11:32:15.057804"
 }

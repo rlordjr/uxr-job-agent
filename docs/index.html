@@ -342,9 +342,14 @@
 
     function prunePending() {
       const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
+      const runs = historyData.runs || [];
+      const day = (ms) => new Date(ms).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+      // A job added (with Add a job) after it was removed here: the removal no longer applies.
+      const addedBack = (p) => runs.some((r) => (r.jobs || []).some((j) => j.source === "manual" && sameJob(j, p) &&
+        (p.issue ? j.issue > p.issue : r.run_date >= day(p.at))));
       const published = (p) => p.replace
-        ? (historyData.runs || []).some((r) => (r.jobs || []).some((j) => j.source === "manual" && j.issue === p.issue))
-        : removedJobs.some((r) => sameJob(r, p));
+        ? runs.some((r) => (r.jobs || []).some((j) => j.source === "manual" && j.issue === p.issue))
+        : removedJobs.some((r) => sameJob(r, p)) || addedBack(p);
       const pending = getPending().filter((p) => p.at > dayAgo && !published(p));
       localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
     }
@@ -638,7 +643,7 @@
       localStorage.setItem(TOKEN_KEY, token);
       const pending = getPending();
       if (!replacing) {
-        pending.push({ title: job.title, company: job.company, url: job.url, at: Date.now() });
+        pending.push({ title: job.title, company: job.company, url: job.url, at: Date.now(), issue: created.number });
       } else if (job.url) {
         // Hide the old posting by its link only: the new one may share its title and company.
         pending.push({ url: job.url, at: Date.now(), replace: true, issue: created.number });

@@ -24625,39 +24625,6 @@
             "matched_methods_list": [],
             "matched_leadership_list": []
           }
-        },
-        {
-          "title": "Senior Researcher",
-          "company": "Walmart",
-          "location": "Bentonville",
-          "region": "united_states",
-          "posted_at": "",
-          "match_score": 79.5,
-          "fit_tier": "Good fit",
-          "first_seen": "2026-12-08",
-          "is_new": true,
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/details/XMLNAME--USA--Senior--Design-Researcher_R-2690607-1?q=research",
-          "signals": {
-            "role": "UX research responsibilities described in role content",
-            "seniority": "Seniority level: Senior",
-            "methods": "qualitative",
-            "leadership": "Leadership signals: stakeholder, leadership, cross-functional, prioritization, partner",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "qualitative"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "leadership",
-              "cross-functional",
-              "prioritization",
-              "partner",
-              "decision",
-              "business impact"
-            ]
-          },
-          "source": "manual",
-          "issue": 9
         }
       ]
     }

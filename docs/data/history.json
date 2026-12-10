@@ -23844,29 +23844,6 @@
           }
         },
         {
-          "title": "Senior UX Researcher II",
-          "company": "Coca-Cola",
-          "location": "Atlanta, Fulton County",
-          "region": "united_states",
-          "posted_at": "2026-12-09T06:39:01Z",
-          "match_score": 84.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-09",
-          "is_new": true,
-          "url": "https://www.adzuna.com/details/5995874685?utm_medium=api&utm_source=f5f43b42",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "None in preview (description cut off)",
-            "leadership": "Leadership signals: cross-functional (description cut off)",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [],
-            "matched_leadership_list": [
-              "cross-functional"
-            ]
-          }
-        },
-        {
           "title": "Senior UX Research Operations & AI Programs Lead",
           "company": "Salesforce, Inc.",
           "location": "Atlanta, GA",
@@ -24642,7 +24619,50 @@
           }
         }
       ]
+    },
+    {
+      "run_date": "2026-12-10",
+      "jobs": [
+        {
+          "title": "Senior UX Researcher II",
+          "company": "Coca Cola",
+          "location": "Atlanta",
+          "region": "united_states",
+          "posted_at": "",
+          "match_score": 99.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-10",
+          "is_new": true,
+          "url": "https://coca-colacompany.dejobs.org/atlanta-ga/senior-ux-researcher-ii/0621B53509A74C528B9DE1D539CE8176/job/?vs=5087",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "interview, interviews, qualitative, usability, synthesis",
+            "leadership": "Leadership signals: stakeholder, strategy, leadership, influence, partner",
+            "work_arrangement": "Hybrid (from description)",
+            "matched_methods_list": [
+              "interview",
+              "interviews",
+              "qualitative",
+              "usability",
+              "synthesis",
+              "discovery"
+            ],
+            "matched_leadership_list": [
+              "stakeholder",
+              "strategy",
+              "leadership",
+              "influence",
+              "partner",
+              "roadmap",
+              "decision"
+            ]
+          },
+          "source": "manual",
+          "issue": 16
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-09T11:32:15.057804"
+  "last_updated": "2026-12-10T12:29:08.040812"
 }

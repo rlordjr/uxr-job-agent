@@ -22784,266 +22784,32 @@
       "run_date": "2026-12-31",
       "jobs": [
         {
-          "title": "User Experience Researcher",
-          "company": "Cisco",
-          "location": "Dallas, TX",
+          "title": "UX Researcher at 6sense Remote",
+          "company": "6sense",
+          "location": "Dupo, IL",
           "region": "united_states",
-          "posted_at": "2026-12-31T05:00:00.000Z",
-          "match_score": 93.25,
+          "posted_at": "2026-12-29T00:00:00.000Z",
+          "match_score": 87.5,
           "fit_tier": "Strong fit",
           "first_seen": "2026-12-31",
           "is_new": true,
-          "url": "https://www.linkedin.com/jobs/view/user-experience-researcher-at-cisco-4507577075",
+          "url": "https://photella.app/work/job/ux-researcher-at-6sense-remote-NEdUMzNZYmltVk9NSWVCWHFUemU5SUJPYVE9PQ==",
           "signals": {
             "role": "Direct title match to target UX research role",
             "seniority": "Mid/Senior researcher level",
-            "methods": "interview, interviews, qualitative, usability, workshop",
-            "leadership": "Leadership signals: strategy, influence, cross-functional, partner, decision",
+            "methods": "interview, qualitative, usability, mixed methods, ai-assisted",
+            "leadership": "Leadership signals: partner, decision",
             "work_arrangement": "Likely on-site (not stated)",
             "matched_methods_list": [
               "interview",
-              "interviews",
               "qualitative",
               "usability",
-              "workshop",
-              "workshops",
-              "generative"
+              "mixed methods",
+              "ai-assisted"
             ],
-            "matched_leadership_list": [
-              "strategy",
-              "influence",
-              "cross-functional",
-              "partner",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "Mixed-Method UX Researcher:",
-          "company": "Akraya",
-          "location": "Mountain View, CA",
-          "region": "united_states",
-          "posted_at": "2026-12-28T00:00:00.000Z",
-          "match_score": 92.0,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-31",
-          "is_new": true,
-          "url": "https://us.trabajo.org/job-28646-dc989959ec0c096374362bcebd38dbd6",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "interview, interviews, qualitative, usability",
-            "leadership": "Leadership signals: stakeholder, leadership, cross-functional, partner",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "interview",
-              "interviews",
-              "qualitative",
-              "usability"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "leadership",
-              "cross-functional",
-              "partner"
-            ]
-          }
-        },
-        {
-          "title": "Principal UX Design Researcher, Amazon Industrial Robotics",
-          "company": "Amazon Inc.",
-          "location": "Charlottesville, VA",
-          "region": "united_states",
-          "posted_at": "2026-12-29T00:00:00.000Z",
-          "match_score": 90.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-31",
-          "is_new": true,
-          "url": "https://www.learn4good.com/jobs/charlottesville/virginia/research_and_development/5766818206/e/",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Principal",
-            "methods": "interview, interviews, qualitative, heuristic",
-            "leadership": "None in preview (description cut off)",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "interview",
-              "interviews",
-              "qualitative",
-              "heuristic"
-            ],
-            "matched_leadership_list": []
-          }
-        },
-        {
-          "title": "Lead UX Researcher",
-          "company": "WhatJobs Direct",
-          "location": "Philadelphia, PA",
-          "region": "united_states",
-          "posted_at": "2026-12-28T00:00:00.000Z",
-          "match_score": 88.75,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-31",
-          "is_new": true,
-          "url": "https://www.whatjobs.com/jobs/lead-ux-researcher/philadelphia?id=3440656538",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Lead",
-            "methods": "interview, interviews, qualitative, usability",
-            "leadership": "Leadership signals: stakeholder, strategy",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "interview",
-              "interviews",
-              "qualitative",
-              "usability"
-            ],
-            "matched_leadership_list": [
-              "stakeholder",
-              "strategy"
-            ]
-          }
-        },
-        {
-          "title": "Remote UX Research Operations & Participant Experience Lead",
-          "company": "Eliassen Group",
-          "location": "Richmond, VA",
-          "region": "united_states",
-          "posted_at": "2026-12-30T23:00:00.000Z",
-          "match_score": 86.0,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-31",
-          "is_new": true,
-          "url": "https://jooble.org/jdp/6824106833204502087",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Lead",
-            "methods": "None in preview (description cut off)",
-            "leadership": "None in preview (description cut off)",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [],
-            "matched_leadership_list": []
-          }
-        },
-        {
-          "title": "Senior UX Researcher Build a Research Practice (Remote)",
-          "company": "TreeRing",
-          "location": "Remote - Anywhere",
-          "region": "united_states",
-          "posted_at": "2026-12-30T23:00:00.000Z",
-          "match_score": 85.0,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-31",
-          "is_new": true,
-          "url": "https://www.recruit.net/job/ux-researcher-build-research-practice-jobs/8AC2C9C8D675EC7B",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "None in preview (description cut off)",
-            "leadership": "Leadership signals: partner, decision (description cut off)",
-            "work_arrangement": "Remote",
-            "matched_methods_list": [],
             "matched_leadership_list": [
               "partner",
               "decision"
-            ]
-          }
-        },
-        {
-          "title": "Staff UX Research Strategist, Mixed Methods & AI",
-          "company": "Meta",
-          "location": "Montgomery, AL",
-          "region": "united_states",
-          "posted_at": "2026-12-29T00:00:00.000Z",
-          "match_score": 83.75,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-31",
-          "is_new": true,
-          "url": "https://www.jobleads.com/us/job/staff-ux-research-strategist-mixed-methods-ai--montgomery--e3a887b5e34f838425a407afb884d85bc",
-          "signals": {
-            "role": "UX research responsibilities described in role content",
-            "seniority": "Seniority level: Staff",
-            "methods": "qualitative, mixed methods (description cut off)",
-            "leadership": "Leadership signals: strategy, influence, partner, roadmap, decision",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "qualitative",
-              "mixed methods"
-            ],
-            "matched_leadership_list": [
-              "strategy",
-              "influence",
-              "partner",
-              "roadmap",
-              "decision"
-            ]
-          }
-        },
-        {
-          "title": "Remote AI Design Researcher Flexible, $40-$140/hr",
-          "company": "Weekday AI",
-          "location": "Remote - Anywhere",
-          "region": "united_states",
-          "posted_at": "2026-12-30T23:00:00.000Z",
-          "match_score": 80.0,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-31",
-          "is_new": true,
-          "url": "https://www.recruit.net/job/ai-design-researcher-hr-jobs/D41E596E79D23EBA",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "None in preview (description cut off)",
-            "leadership": "None in preview (description cut off)",
-            "work_arrangement": "Remote",
-            "matched_methods_list": [],
-            "matched_leadership_list": []
-          }
-        },
-        {
-          "title": "Senior Director, UX Design System, User Research & Accessibility",
-          "company": "Marriott",
-          "location": "Bethesda, Montgomery County",
-          "region": "united_states",
-          "posted_at": "2026-12-30T08:33:55Z",
-          "match_score": 73.0,
-          "fit_tier": "Good fit",
-          "first_seen": "2026-12-31",
-          "is_new": true,
-          "url": "https://www.adzuna.com/details/6025675385?utm_medium=api&utm_source=f5f43b42",
-          "signals": {
-            "role": "General research title",
-            "seniority": "Seniority level: Senior, Director",
-            "methods": "None in preview (description cut off)",
-            "leadership": "None in preview (description cut off)",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [],
-            "matched_leadership_list": []
-          }
-        },
-        {
-          "title": "UX Research Scientist, Human & AI Experiences",
-          "company": "Amazon.com Inc",
-          "location": "Arlington, VA",
-          "region": "united_states",
-          "posted_at": "2026-12-30T23:00:00.000Z",
-          "match_score": 66.75,
-          "fit_tier": "Marginal fit",
-          "first_seen": "2026-12-31",
-          "is_new": true,
-          "url": "https://www.recruit.net/job/ux-research-scientist-human-ai-jobs/BAA3D7ADED6DE3A8",
-          "signals": {
-            "role": "UX research responsibilities described in role content",
-            "seniority": "Unspecified seniority",
-            "methods": "qualitative, synthesis (description cut off)",
-            "leadership": "Leadership signals: partner (description cut off)",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "qualitative",
-              "synthesis"
-            ],
-            "matched_leadership_list": [
-              "partner"
             ]
           }
         },
@@ -23111,6 +22877,77 @@
               "stakeholder",
               "strategy",
               "influence",
+              "partner",
+              "decision"
+            ]
+          }
+        },
+        {
+          "title": "Senior UX Researcher",
+          "company": "AvePoint",
+          "location": "Jersey City, NJ",
+          "region": "united_states",
+          "posted_at": "2026-12-31T14:00:00.000Z",
+          "match_score": 99.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-10-29",
+          "is_new": false,
+          "url": "https://www.linkedin.com/jobs/view/senior-ux-researcher-at-avepoint-4422014809",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Senior",
+            "methods": "interview, interviews, qualitative, usability, diary study",
+            "leadership": "Leadership signals: stakeholder, strategy, leadership, influence, partner",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "interview",
+              "interviews",
+              "qualitative",
+              "usability",
+              "diary study",
+              "discovery",
+              "generative"
+            ],
+            "matched_leadership_list": [
+              "stakeholder",
+              "strategy",
+              "leadership",
+              "influence",
+              "partner",
+              "roadmap"
+            ]
+          }
+        },
+        {
+          "title": "User Experience Researcher",
+          "company": "Cisco",
+          "location": "Dallas, TX",
+          "region": "united_states",
+          "posted_at": "2026-12-31T05:00:00.000Z",
+          "match_score": 93.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-31",
+          "is_new": false,
+          "url": "https://www.linkedin.com/jobs/view/user-experience-researcher-at-cisco-4507577075",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Mid/Senior researcher level",
+            "methods": "interview, interviews, qualitative, usability, workshop",
+            "leadership": "Leadership signals: strategy, influence, cross-functional, partner, decision",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "interview",
+              "interviews",
+              "qualitative",
+              "usability",
+              "workshop",
+              "workshops",
+              "generative"
+            ],
+            "matched_leadership_list": [
+              "strategy",
+              "influence",
+              "cross-functional",
               "partner",
               "decision"
             ]
@@ -23256,6 +23093,37 @@
           }
         },
         {
+          "title": "Mixed-Method UX Researcher:",
+          "company": "Akraya",
+          "location": "Mountain View, CA",
+          "region": "united_states",
+          "posted_at": "2026-12-28T00:00:00.000Z",
+          "match_score": 92.0,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-31",
+          "is_new": false,
+          "url": "https://us.trabajo.org/job-28646-dc989959ec0c096374362bcebd38dbd6",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Mid/Senior researcher level",
+            "methods": "interview, interviews, qualitative, usability",
+            "leadership": "Leadership signals: stakeholder, leadership, cross-functional, partner",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "interview",
+              "interviews",
+              "qualitative",
+              "usability"
+            ],
+            "matched_leadership_list": [
+              "stakeholder",
+              "leadership",
+              "cross-functional",
+              "partner"
+            ]
+          }
+        },
+        {
           "title": "Senior UX Researcher",
           "company": "Kelly Services",
           "location": "Irving, Dallas",
@@ -23309,6 +23177,61 @@
             ],
             "matched_leadership_list": [
               "partner"
+            ]
+          }
+        },
+        {
+          "title": "Principal UX Design Researcher, Amazon Industrial Robotics",
+          "company": "Amazon Inc.",
+          "location": "Charlottesville, VA",
+          "region": "united_states",
+          "posted_at": "2026-12-29T00:00:00.000Z",
+          "match_score": 90.25,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-31",
+          "is_new": false,
+          "url": "https://www.learn4good.com/jobs/charlottesville/virginia/research_and_development/5766818206/e/",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Principal",
+            "methods": "interview, interviews, qualitative, heuristic",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "interview",
+              "interviews",
+              "qualitative",
+              "heuristic"
+            ],
+            "matched_leadership_list": []
+          }
+        },
+        {
+          "title": "Lead UX Researcher",
+          "company": "WhatJobs Direct",
+          "location": "Philadelphia, PA",
+          "region": "united_states",
+          "posted_at": "2026-12-28T00:00:00.000Z",
+          "match_score": 88.75,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-31",
+          "is_new": false,
+          "url": "https://www.whatjobs.com/jobs/lead-ux-researcher/philadelphia?id=3440656538",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Lead",
+            "methods": "interview, interviews, qualitative, usability",
+            "leadership": "Leadership signals: stakeholder, strategy",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [
+              "interview",
+              "interviews",
+              "qualitative",
+              "usability"
+            ],
+            "matched_leadership_list": [
+              "stakeholder",
+              "strategy"
             ]
           }
         },
@@ -23400,31 +23323,6 @@
           }
         },
         {
-          "title": "Senior UX Researcher Mixed-methods 101967",
-          "company": "Swoon Staffing",
-          "location": "Chicago, Cook County",
-          "region": "united_states",
-          "posted_at": "2026-12-10T22:52:01Z",
-          "match_score": 86.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-18",
-          "is_new": false,
-          "url": "https://www.adzuna.com/land/ad/5998907603?se=6tU8FScF8hGU9uMk1bksjw&utm_medium=api&utm_source=f5f43b42&v=E8213A25B0723D6C6266A3EB8FAF1F35311752B7",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "qualitative (description cut off)",
-            "leadership": "Leadership signals: strategy (description cut off)",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "qualitative"
-            ],
-            "matched_leadership_list": [
-              "strategy"
-            ]
-          }
-        },
-        {
           "title": "Senior UX Researcher",
           "company": "Air",
           "location": "Pittsburgh, Allegheny County",
@@ -23467,6 +23365,27 @@
           }
         },
         {
+          "title": "Remote UX Research Operations & Participant Experience Lead",
+          "company": "Eliassen Group",
+          "location": "Richmond, VA",
+          "region": "united_states",
+          "posted_at": "2026-12-30T23:00:00.000Z",
+          "match_score": 86.0,
+          "fit_tier": "Strong fit",
+          "first_seen": "2026-12-31",
+          "is_new": false,
+          "url": "https://jooble.org/jdp/6824106833204502087",
+          "signals": {
+            "role": "Direct title match to target UX research role",
+            "seniority": "Seniority level: Lead",
+            "methods": "None in preview (description cut off)",
+            "leadership": "None in preview (description cut off)",
+            "work_arrangement": "Likely on-site (not stated)",
+            "matched_methods_list": [],
+            "matched_leadership_list": []
+          }
+        },
+        {
           "title": "Sr. UX Researcher",
           "company": "Assistments Foundation Inc",
           "location": "US",
@@ -23486,128 +23405,9 @@
             "matched_methods_list": [],
             "matched_leadership_list": []
           }
-        },
-        {
-          "title": "Senior UX Researcher",
-          "company": "Serko Ltd",
-          "location": "Seattle, King County",
-          "region": "united_states",
-          "posted_at": "2026-12-15T23:14:54Z",
-          "match_score": 85.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-16",
-          "is_new": false,
-          "url": "https://www.adzuna.com/details/6005798366?utm_medium=api&utm_source=f5f43b42",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "None in preview (description cut off)",
-            "leadership": "Leadership signals: strategy (description cut off)",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [],
-            "matched_leadership_list": [
-              "strategy"
-            ]
-          }
-        },
-        {
-          "title": "Senior UX Researcher",
-          "company": "CCC Intelligent Solutions",
-          "location": "Chicago, Cook County",
-          "region": "united_states",
-          "posted_at": "2026-12-22T02:04:20Z",
-          "match_score": 85.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-23",
-          "is_new": false,
-          "url": "https://www.adzuna.com/details/6016730617?utm_medium=api&utm_source=f5f43b42",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "None in preview (description cut off)",
-            "leadership": "None in preview (description cut off)",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [],
-            "matched_leadership_list": []
-          }
-        },
-        {
-          "title": "Senior UX Researcher",
-          "company": "Ascensus",
-          "location": "US",
-          "region": "united_states",
-          "posted_at": "2026-12-04T06:17:41Z",
-          "match_score": 85.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-02",
-          "is_new": false,
-          "url": "https://www.adzuna.com/details/5989443733?utm_medium=api&utm_source=f5f43b42",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Senior",
-            "methods": "None in preview (description cut off)",
-            "leadership": "Leadership signals: partner (description cut off)",
-            "work_arrangement": "Not stated",
-            "matched_methods_list": [],
-            "matched_leadership_list": [
-              "partner"
-            ]
-          }
-        },
-        {
-          "title": "Staff UX Researcher",
-          "company": "Coder",
-          "location": "US",
-          "region": "united_states",
-          "posted_at": "2026-12-12T00:27:32Z",
-          "match_score": 85.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-13",
-          "is_new": false,
-          "url": "https://www.adzuna.com/details/6000649592?utm_medium=api&utm_source=f5f43b42",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Seniority level: Staff",
-            "methods": "usability, research ops (description cut off)",
-            "leadership": "Leadership signals: partner (description cut off)",
-            "work_arrangement": "Not stated",
-            "matched_methods_list": [
-              "usability",
-              "research ops"
-            ],
-            "matched_leadership_list": [
-              "partner"
-            ]
-          }
-        },
-        {
-          "title": "UX Researcher (AI Products)",
-          "company": "Zipporin",
-          "location": "Austin, Travis County",
-          "region": "united_states",
-          "posted_at": "2026-12-29T09:25:21Z",
-          "match_score": 85.25,
-          "fit_tier": "Strong fit",
-          "first_seen": "2026-12-30",
-          "is_new": false,
-          "url": "https://www.adzuna.com/details/6024548355?utm_medium=api&utm_source=f5f43b42",
-          "signals": {
-            "role": "Direct title match to target UX research role",
-            "seniority": "Mid/Senior researcher level",
-            "methods": "interview, interviews, qualitative, usability",
-            "leadership": "None in preview (description cut off)",
-            "work_arrangement": "Likely on-site (not stated)",
-            "matched_methods_list": [
-              "interview",
-              "interviews",
-              "qualitative",
-              "usability"
-            ],
-            "matched_leadership_list": []
-          }
         }
       ]
     }
   ],
-  "last_updated": "2026-12-31T09:34:29.651176"
+  "last_updated": "2026-12-31T11:32:20.726350"
 }
